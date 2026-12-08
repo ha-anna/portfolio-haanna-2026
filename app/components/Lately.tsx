@@ -15,11 +15,11 @@ export default async function Lately() {
 
     return (
         <section id="lately" className="px-6 pb-16 md:px-10">
-            <div>
+            <div className="mx-auto max-w-7xl">
 
                 <div className="grid gap-12 md:grid-cols-[1fr_2fr] pb-24">
                     <div>
-                        <span className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-zinc-400">
+                        <span className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-zinc-500">
                             02 — Little updates
                         </span>
                     </div>
@@ -29,7 +29,7 @@ export default async function Lately() {
                             lately
                         </h2>
 
-                        <p className="mt-5 max-w-md text-base leading-relaxed opacity-50">
+                        <p className="mt-5 max-w-md text-base leading-relaxed text-zinc-500">
                             Notes from my projects, studies, and the developer community in Seoul.
                         </p>
                     </div>
@@ -46,7 +46,7 @@ export default async function Lately() {
                             className="group relative grid gap-5 border-b border-current/10 py-8 transition-all duration-300 md:grid-cols-[180px_1fr_auto] md:gap-8 md:py-10"
                         >
                             {/* Date */}
-                            <div className="pt-1 text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-400">
+                            <div className="pt-1 text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-500">
                                 {formatDate(post.createdAt)}
                             </div>
 
@@ -58,7 +58,7 @@ export default async function Lately() {
                             </div>
 
                             {/* Arrow */}
-                            <div className="flex h-8 w-8 shrink-0 items-center justify-center self-start rounded-full border border-current/10 text-sm text-zinc-400 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:border-current/30 group-hover:text-current">
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center self-start rounded-full border border-current/10 text-sm text-zinc-500 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:border-current/30 group-hover:text-current">
                                 ↗
                             </div>
                         </a>

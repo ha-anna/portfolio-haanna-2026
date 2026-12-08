@@ -7,7 +7,9 @@ type Project = {
   number: string;
   type: string;
   title: string;
-  description: string;
+  problem: string;
+  work: string;
+  status: string;
   tech: string[];
   github?: string;
   visual: "knowledge" | "ascii" | "asl" | "cxr";
@@ -18,8 +20,12 @@ const projects: Project[] = [
     number: "01",
     type: "CAPSTONE · COMPUTER VISION",
     title: "VisionX CXR-CAD",
-    description:
-      "Problem: One chest X-ray can show several findings at once.\nApproach: An ensemble of DenseNet and EfficientNet models with heatmaps, served through FastAPI.\nResult: 0.848 mean AUROC on our internal test set. Research prototype, not for clinical use.\nMy role: I lead the team of five and work on model integration and deployment.",
+    problem:
+      "A chest X-ray can show several findings at once, and a score alone doesn’t tell you why a model flagged one.",
+    work:
+      "I led our team of five and built the dashboard and the server behind it. Our models score 14 findings and highlight what influenced each one. I fixed heatmaps that were ignoring most of what the model used.",
+    status:
+      "A typical image gets its scores in under half a second. It’s a student prototype, not for medical use.",
     tech: ["Python", "PyTorch", "FastAPI", "Streamlit", "Docker"],
     visual: "cxr",
   },
@@ -27,8 +33,12 @@ const projects: Project[] = [
     number: "02",
     type: "BACKEND · DOCUMENT RETRIEVAL",
     title: "Knowledge Agent",
-    description:
-      "Problem: Finding one answer inside long documents is slow.\nApproach: A FastAPI backend with vector search, reranking and a local model through Ollama.\nMy role: Solo project.",
+    problem:
+      "A language model knows nothing about your own documents, and it may make something up when you ask.",
+    work:
+      "I’m building a backend where you upload PDFs and ask about them. It finds the relevant passages, ranks them again and tells a model on my own machine to answer only from those.",
+    status:
+      "Upload, search and chat work. Source citations and better retrieval come next.",
     tech: ["Python", "FastAPI", "ChromaDB", "Ollama", "Docker"],
     github: "https://github.com/ha-anna/knowledge-agent",
     visual: "knowledge",
@@ -37,8 +47,12 @@ const projects: Project[] = [
     number: "03",
     type: "C++ · REAL-TIME IMAGE PROCESSING",
     title: "ASCII Art Camera",
-    description:
-      "A native webcam application that transforms live video frames into ASCII art. Built in C++ with openFrameworks, it brings together image processing and rendering in a real-time visual application.",
+    problem:
+      "A webcam sends far more pixels than a screen of text can show, and each frame has to be converted before the next one arrives.",
+    work:
+      "I cut every frame into small blocks and read only the center pixel of each, which is much faster than averaging them. Its brightness picks the character.",
+    status:
+      "It runs live, with color themes and a Matrix-style rain that reacts to the camera. You can save a frame as a text file.",
     tech: ["C++", "openFrameworks", "Image Processing"],
     github: "https://github.com/ha-anna/ASCII_art_app",
     visual: "ascii",
@@ -47,9 +61,13 @@ const projects: Project[] = [
     number: "04",
     type: "DEEP LEARNING · UNIVERSITY PROJECT",
     title: "ASL Gesture Recognition",
-    description:
-      "A convolutional neural network for ASL alphabet recognition, built as a university deep learning project. It explores preparing image data and training a gesture classifier.",
-    tech: ["Python", "PyTorch", "CNN", "Computer Vision"],
+    problem:
+      "Sign language is central to communication for many Deaf people. We wanted to see what computer vision could do to bridge that gap.",
+    work:
+      "As a team of three, we trained a neural network on six letters (A, B, C, I, L and V) and connected it to a webcam.",
+    status:
+      "It got about 81% of validation images right. Live video was much harder, so I later started experimenting with hand tracking.",
+    tech: ["Python", "TensorFlow", "OpenCV", "CNN"],
     github: "https://github.com/ha-anna/asl-alphabet-recognition",
     visual: "asl",
   },
@@ -69,18 +87,18 @@ export default function Projects() {
         {/* Heading */}
         <div className="mb-14 flex items-end justify-between sm:mb-20">
           <div>
-            <p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-zinc-400">
+            <p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-zinc-500">
               01 — Selected work
             </p>
 
             <h2 className="text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl md:text-6xl">
               Software, vision,
               <br />
-              <span className="text-zinc-400">and what’s underneath.</span>
+              <span className="text-zinc-500">and what’s underneath.</span>
             </h2>
           </div>
 
-          <span className="hidden text-xs text-zinc-400 sm:block">
+          <span className="hidden text-xs text-zinc-500 sm:block">
             {project.number} / {projects.length.toString().padStart(2, "0")}
           </span>
         </div>
@@ -101,7 +119,7 @@ export default function Projects() {
                   >
                     <div className="flex min-w-0 items-center gap-3 sm:gap-5">
                       <span
-                        className={`shrink-0 text-xs transition-colors ${isActive ? "text-zinc-900" : "text-zinc-400"
+                        className={`shrink-0 text-xs transition-colors ${isActive ? "text-zinc-900" : "text-zinc-500"
                           }`}
                       >
                         {item.number}
@@ -110,7 +128,7 @@ export default function Projects() {
                       <span
                         className={`truncate text-lg tracking-[-0.03em] transition-[color,transform] duration-300 sm:text-xl md:text-2xl ${isActive
                             ? "translate-x-1 font-medium text-zinc-900 sm:translate-x-2"
-                            : "text-zinc-400 group-hover:text-zinc-700"
+                            : "text-zinc-500 group-hover:text-zinc-700"
                           }`}
                       >
                         {item.title}
@@ -132,7 +150,7 @@ export default function Projects() {
 
             {/* Details */}
             <div className="max-w-md">
-              <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-400 sm:text-xs">
+              <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-500 sm:text-xs">
                 {project.type}
               </p>
 
@@ -140,9 +158,18 @@ export default function Projects() {
                 {project.title}
               </h3>
 
-              <p className="whitespace-pre-line text-sm leading-6 text-zinc-500 sm:text-base sm:leading-7">
-                {project.description}
-              </p>
+              <dl className="space-y-4">
+                {[
+                  ["The problem", project.problem],
+                  ["What I did", project.work],
+                  ["Where it stands", project.status],
+                ].map(([label, text]) => (
+                  <div key={label}>
+                    <dt className="text-sm font-extrabold">{label}</dt>
+                    <dd className="mt-1 text-sm leading-6 text-zinc-500 sm:text-base sm:leading-7">{text}</dd>
+                  </div>
+                ))}
+              </dl>
 
               <div className="mt-6 flex flex-wrap gap-2 sm:mt-7">
                 {project.tech.map((tech) => (
@@ -185,7 +212,7 @@ function ProjectVisual({
 }) {
   return (
     <div
-      className={`relative flex min-h-[360px] w-full flex-col sm:aspect-[4/3] min-w-0 overflow-hidden rounded-[2rem] bg-accent p-3 sm:rounded-[2.5rem] sm:p-5 md:p-8`}
+      className={`keep-light relative flex min-h-[360px] w-full flex-col sm:aspect-[4/3] min-w-0 overflow-hidden rounded-[2rem] bg-accent p-3 sm:rounded-[2.5rem] sm:p-5 md:p-8`}
     >
       <Flower className="absolute -right-16 -top-16 h-56 w-56 text-white sm:h-72 sm:w-72" />
 
@@ -203,7 +230,7 @@ function ProjectVisual({
         </div>
       </div>
 
-      <div className="absolute bottom-4 left-5 text-[10px] font-medium text-zinc-700/60 sm:bottom-6 sm:left-7 sm:text-xs">
+      <div className="absolute bottom-4 left-5 text-[10px] font-medium text-zinc-700 sm:bottom-6 sm:left-7 sm:text-xs">
         {project.number}
       </div>
     </div>
@@ -219,33 +246,33 @@ function KnowledgeVisual() {
     <div className="p-5 font-mono text-[9px] text-zinc-300 sm:p-8 sm:text-xs">
       <div className="mb-4 flex justify-between sm:mb-6">
         <span className="text-accent">knowledge-agent</span>
-        <span className="text-zinc-600">RAG</span>
+        <span className="text-zinc-400">RAG</span>
       </div>
 
       <div className="space-y-3 sm:space-y-4">
         <div>
-          <span className="text-zinc-600">01</span>{" "}
+          <span className="text-zinc-400">01</span>{" "}
           <span className="text-accent">POST</span> /documents
         </div>
 
         <div>
-          <span className="text-zinc-600">02</span>{" "}
+          <span className="text-zinc-400">02</span>{" "}
           <span className="text-accent">chunk</span>(document)
         </div>
 
         <div>
-          <span className="text-zinc-600">03</span>{" "}
+          <span className="text-zinc-400">03</span>{" "}
           <span className="text-accent">embed</span>(chunks)
         </div>
 
         <div>
-          <span className="text-zinc-600">04</span>{" "}
+          <span className="text-zinc-400">04</span>{" "}
           <span className="text-accent">search</span>(query)
         </div>
       </div>
 
       <div className="mt-5 rounded-xl border border-white/10 bg-white/5 p-3 sm:mt-8 sm:p-4">
-        <span className="text-[8px] text-zinc-600 sm:text-[10px]">
+        <span className="text-[8px] text-zinc-400 sm:text-[10px]">
           retrieved context
         </span>
 

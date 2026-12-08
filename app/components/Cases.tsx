@@ -27,7 +27,7 @@ export default function Cases() {
   return (
     <section id="cases" className="px-5 pb-24 sm:px-6 md:px-10 md:pb-48">
       <div className="mx-auto max-w-5xl">
-        <p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-zinc-400">
+        <p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-zinc-500">
           Case studies
         </p>
 
@@ -42,11 +42,11 @@ export default function Cases() {
                 key={item.id}
                 href={`#case-${item.id}`}
                 aria-current={item.id === active.id ? "true" : undefined}
-                className={`rounded-full border border-black text-sm ${
-                  item.id === active.id ? "bg-black" : ""
+                className={`rounded-full border border-foreground text-sm dark:border-zinc-300 ${
+                  item.id === active.id ? "bg-black dark:bg-accent" : ""
                 }`}
               >
-                <span className={`block px-4 py-2 ${item.id === active.id ? "text-accent" : ""}`}>
+                <span className={`block px-4 py-2 ${item.id === active.id ? "text-accent dark:text-black" : ""}`}>
                   {item.title}
                 </span>
               </a>
@@ -59,9 +59,9 @@ export default function Cases() {
           href={active.file}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block rounded-full bg-black text-sm font-medium md:hidden"
+          className="inline-block rounded-full bg-black text-sm font-medium dark:bg-accent md:hidden"
         >
-          <span className="block px-6 py-3 text-accent">Read the case study (PDF) ↗</span>
+          <span className="block px-6 py-3 text-accent dark:text-black">Read the case study (PDF) ↗</span>
         </a>
         <div className="hidden md:block">
           <PdfDeck key={active.file} file={active.file} title={active.title} />

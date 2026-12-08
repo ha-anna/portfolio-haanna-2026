@@ -8,7 +8,7 @@ export default function Contact() {
     >
       <Flower className="absolute -bottom-24 -right-24 h-80 w-80 text-white" />
 
-      <div className="relative grid gap-12 md:grid-cols-[1fr_2fr]">
+      <div className="relative mx-auto grid max-w-7xl gap-12 md:grid-cols-[1fr_2fr]">
         <div>
           <p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-black/70">
             04 — Contact

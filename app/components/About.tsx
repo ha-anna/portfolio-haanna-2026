@@ -22,9 +22,9 @@ export default function About() {
       id="about"
       className="px-6 py-24 md:px-10 md:py-40"
     >
-      <div className="grid gap-12 md:grid-cols-[1fr_2fr]">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1fr_2fr]">
         <div>
-          <p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-zinc-400">
+          <p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-zinc-500">
             03 — About
           </p>
         </div>
@@ -40,14 +40,14 @@ export default function About() {
             </p>
 
             <p>
-              I speak Polish, English and Korean (TOPIK Level 5). I also co-host{" "}
+              I speak Polish (Native), English (C2) and Korean (C1). I also co-host{" "}
               <a
                 href="https://www.meetup.com/fccseoul/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group rounded-sm focus-visible:outline-2 focus-visible:outline-black"
+                className="group rounded-sm focus-visible:outline-2 focus-visible:outline-foreground"
               >
-                <span className="text-black underline decoration-accent decoration-4 underline-offset-4 group-hover:bg-accent">freeCodeCamp Seoul</span>
+                <span className="text-foreground underline decoration-accent decoration-4 underline-offset-4 group-hover:bg-accent group-hover:text-black">freeCodeCamp Seoul</span>
               </a>
               , so come say hi.
             </p>

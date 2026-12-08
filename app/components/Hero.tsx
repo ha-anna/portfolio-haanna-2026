@@ -26,7 +26,7 @@ const cards: Card[] = [
     title: "X-rays now.",
     description:
       "My team is building VisionX. It scores chest X-rays and highlights the areas behind each score.",
-    theme: "border-black bg-black text-accent",
+    theme: "border-black bg-black text-accent dark:border-white/20",
   },
   {
     id: 2,
@@ -47,7 +47,7 @@ export default function Hero() {
 
   return (
     <section id="home" className="relative min-h-[calc(100dvh-7rem)] overflow-hidden px-6 py-6 md:px-10 md:py-8">
-      <div className="relative z-10 flex min-h-[calc(100dvh-10rem)] flex-col md:min-h-[calc(100dvh-9.5rem)]">
+      <div className="relative z-10 mx-auto flex max-w-7xl min-h-[calc(100dvh-10rem)] flex-col md:min-h-[calc(100dvh-9.5rem)]">
         {/* Main */}
         <div className="grid flex-1 items-center gap-16 py-16 lg:grid-cols-2">
           {/* Left */}
@@ -65,7 +65,7 @@ export default function Hero() {
             <h1 className="max-w-3xl text-[2.75rem] font-extrabold leading-[1.14] tracking-[-0.05em] sm:text-6xl lg:text-[3.1rem] xl:text-[4.25rem]">
               <span className="block">Hi, I’m Anna.</span>
               I make computers{" "}
-              <span className="whitespace-nowrap bg-accent px-2">look at things.</span>
+              <span className="whitespace-nowrap bg-accent px-2 text-black">look at things.</span>
             </h1>
 
             <p className="mt-10 max-w-md text-base leading-7 text-zinc-500 md:text-lg">
@@ -87,7 +87,7 @@ export default function Hero() {
                     onClick={isFront ? nextCard : undefined}
                     disabled={!isFront}
                     className={`
-                      absolute inset-0 w-full rounded-[2rem]
+                      keep-light absolute inset-0 w-full rounded-[2rem]
                       border ${card.theme}
                       overflow-hidden p-7 text-left
                       shadow-2xl
@@ -152,7 +152,7 @@ export default function Hero() {
                   aria-label={`Show card ${index + 1}`}
                   className={`h-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none ${index === active
                       ? "w-8 bg-zinc-900"
-                      : "w-1.5 bg-zinc-300 hover:bg-zinc-500"
+                      : "w-1.5 bg-zinc-500 hover:bg-zinc-700"
                     }`}
                 />
               ))}

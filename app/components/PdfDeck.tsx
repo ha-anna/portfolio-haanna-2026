@@ -339,7 +339,7 @@ export default function PdfDeck({ file, title }: { file: string; title: string }
         if (event.key === "ArrowLeft") void go(-1);
         if (event.key === "ArrowRight") void go(1);
       }}
-      className="rounded-[1.5rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+      className="rounded-[1.5rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
     >
       <div className="rounded-[1.5rem] bg-accent p-3 sm:p-6">
         <div
@@ -353,7 +353,7 @@ export default function PdfDeck({ file, title }: { file: string; title: string }
           onPointerMove={(event) => void drag(event)}
           onPointerUp={(event) => release(event, false)}
           onPointerCancel={(event) => release(event, true)}
-          className="relative w-full cursor-grab select-none overflow-hidden rounded-md bg-white shadow-lg active:cursor-grabbing"
+          className="keep-light relative w-full cursor-grab select-none overflow-hidden rounded-md bg-white shadow-lg active:cursor-grabbing"
         >
           <canvas ref={baseRef} className="pointer-events-none absolute inset-0 h-full w-full" />
           <canvas ref={curlRef} className="pointer-events-none absolute inset-0 h-full w-full" />
@@ -397,7 +397,7 @@ export default function PdfDeck({ file, title }: { file: string; title: string }
             onClick={() => void go(-1)}
             disabled={page <= 1}
             aria-label="Previous page"
-            className="h-11 w-11 rounded-full border border-black disabled:opacity-30"
+            className="h-11 w-11 rounded-full border border-foreground disabled:opacity-30"
           >
             ←
           </button>
@@ -409,7 +409,7 @@ export default function PdfDeck({ file, title }: { file: string; title: string }
             onClick={() => void go(1)}
             disabled={total > 0 && page >= total}
             aria-label="Next page"
-            className="h-11 w-11 rounded-full border border-black bg-black text-accent disabled:opacity-30"
+            className="h-11 w-11 rounded-full border border-black bg-black text-accent dark:border-accent dark:bg-accent dark:text-black disabled:opacity-30"
           >
             →
           </button>
