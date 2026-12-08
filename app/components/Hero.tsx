@@ -1,43 +1,40 @@
 "use client";
 
 import { useState } from "react";
+import Flower from "./Flower";
 
 type Card = {
   id: number;
   eyebrow: string;
   title: string;
   description: string;
-  symbol: string;
-  gradient: string;
+  theme: string;
 };
 
 const cards: Card[] = [
   {
     id: 0,
-    eyebrow: "01 — EXPERIENCE",
-    title: "I build software people can use.",
+    eyebrow: "01 — BEFORE",
+    title: "First, web apps.",
     description:
-      "My professional background spans web, mobile, backend, and AI-powered educational products. I bring that experience to the projects I build today.",
-    symbol: "✦",
-    gradient: "from-violet-300 via-fuchsia-200 to-orange-200",
+      "At Learn Korean In Korean I worked on the learning site and helped build an AI conversation app.",
+    theme: "border-black/5 bg-accent text-black",
   },
   {
     id: 1,
-    eyebrow: "02 — CURRENT FOCUS",
-    title: "I explore how machines see.",
+    eyebrow: "02 — NOW",
+    title: "X-rays now.",
     description:
-      "Through chest X-ray classification and ASL recognition, I’m learning how to prepare data, train models, and evaluate what they can actually do.",
-    symbol: "◌",
-    gradient: "from-cyan-200 via-blue-200 to-violet-300",
+      "My team is building VisionX. It scores chest X-rays and highlights the areas behind each score.",
+    theme: "border-black bg-black text-accent",
   },
   {
     id: 2,
-    eyebrow: "03 — APPROACH",
-    title: "I care about how things work.",
+    eyebrow: "03 — FOR FUN",
+    title: "I like stickers.",
     description:
-      "From a real-time image processing app in C++ to a document retrieval backend, I like understanding the pieces that make a system useful and well-engineered.",
-    symbol: "◇",
-    gradient: "from-lime-200 via-yellow-100 to-cyan-200",
+      "I use NFC stickers with my websites. Tap one and the page pops up on your phone.",
+    theme: "border-zinc-200 bg-white text-black",
   },
 ];
 
@@ -50,15 +47,6 @@ export default function Hero() {
 
   return (
     <section id="home" className="relative min-h-[calc(100dvh-7rem)] overflow-hidden px-6 py-6 md:px-10 md:py-8">
-      {/* Background */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -right-40 top-10 h-[500px] w-[500px] rounded-full bg-cyan-300/20 blur-[70px] [transform:translateZ(0)]" />
-
-        <div className="hidden md:block absolute right-[20%] top-[40%] h-[400px] w-[400px] rounded-full bg-violet-400/20 blur-[70px] [transform:translateZ(0)]" />
-
-        <div className="hidden md:block absolute bottom-[-200px] left-[20%] h-[400px] w-[400px] rounded-full bg-fuchsia-300/15 blur-[70px] [transform:translateZ(0)]" />
-      </div>
-
       <div className="relative z-10 flex min-h-[calc(100dvh-10rem)] flex-col md:min-h-[calc(100dvh-9.5rem)]">
         {/* Main */}
         <div className="grid flex-1 items-center gap-16 py-16 lg:grid-cols-2">
@@ -68,22 +56,20 @@ export default function Hero() {
               <span className="block sm:inline">Software Engineer</span>
               <span className="hidden sm:inline"> · </span>
 
-              <span className="block sm:inline">Computer Vision &amp; ML</span>
+              <span className="block sm:inline">AI Products &amp; Computer Vision</span>
               <span className="hidden sm:inline"> · </span>
 
-              <span className="block sm:inline">Sogang University · Seoul</span>
+              <span className="block sm:inline">Seoul</span>
             </p>
 
-            <h1 className="max-w-3xl text-[4rem] font-medium leading-[0.88] tracking-[-0.065em] sm:text-6xl md:text-7xl lg:text-[7rem]">
-              I build.
-              <br />
-              I learn.
-              <br />
-              <span className="text-zinc-400">I look deeper.</span>
+            <h1 className="max-w-3xl text-[2.75rem] font-extrabold leading-[1.14] tracking-[-0.05em] sm:text-6xl lg:text-[3.1rem] xl:text-[4.25rem]">
+              <span className="block">Hi, I’m Anna.</span>
+              I make computers{" "}
+              <span className="whitespace-nowrap bg-accent px-2">look at things.</span>
             </h1>
 
             <p className="mt-10 max-w-md text-base leading-7 text-zinc-500 md:text-lg">
-              I’m a software engineer and Computer Science &amp; Engineering student, building on professional product experience to explore computer vision and machine learning.
+              I study computer science at Sogang. Before that I was a software engineer at a language-learning startup. These days I’m busy with chest X-rays.
             </p>
           </div>
 
@@ -102,12 +88,11 @@ export default function Hero() {
                     disabled={!isFront}
                     className={`
                       absolute inset-0 w-full rounded-[2rem]
-                      border border-white/70
-                      bg-gradient-to-br ${card.gradient}
-                      p-7 text-left
+                      border ${card.theme}
+                      overflow-hidden p-7 text-left
                       shadow-2xl
                       will-change-transform
-                      transition-[transform,opacity] duration-700 ease-out
+                      transition-[transform,opacity] duration-700 ease-out motion-reduce:transition-none
                       ${isFront ? "cursor-pointer" : "pointer-events-none"}
                       ${position === 0
                         ? "z-30 rotate-[-3deg] scale-100 opacity-100"
@@ -117,41 +102,37 @@ export default function Hero() {
                       }
                     `}
                   >
-                    {/* Glass overlay */}
-                    <div className="absolute inset-0 rounded-[2rem] bg-white/20 md:backdrop-blur-[2px]" />
+                    <Flower className={`absolute -right-14 -top-14 h-48 w-48 ${card.id === 0 ? "text-white" : "text-accent"}`} />
 
                     {/* Content */}
                     <div className="relative flex h-full flex-col justify-between">
                       {/* Top */}
                       <div className="flex items-start justify-between">
-                        <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-700/70">
+                        <span className="text-[10px] font-medium uppercase tracking-[0.2em] opacity-70">
                           {card.eyebrow}
                         </span>
 
-                        <span className="text-xl text-zinc-700/70">
-                          {card.symbol}
-                        </span>
                       </div>
 
                       {/* Middle */}
                       <div>
-                        <h2 className="max-w-[280px] text-4xl font-medium leading-[0.95] tracking-[-0.05em] text-zinc-900 sm:text-5xl">
+                        <h2 className="max-w-[280px] text-4xl font-extrabold leading-[1] tracking-[-0.04em] sm:text-[2.75rem]">
                           {card.title}
                         </h2>
 
-                        <p className="mt-6 max-w-[270px] text-sm leading-6 text-zinc-700/80">
+                        <p className="mt-6 max-w-[270px] text-sm leading-6 opacity-70">
                           {card.description}
                         </p>
                       </div>
 
                       {/* Bottom */}
                       <div className="flex items-end justify-between">
-                        <span className="text-[10px] uppercase tracking-[0.2em] text-zinc-700/60">
+                        <span className="text-[10px] uppercase tracking-[0.2em] opacity-70">
                           Ha Anna
                         </span>
 
                         {isFront && (
-                          <span className="text-xs text-zinc-700/70">
+                          <span className="text-xs opacity-70">
                             click to shuffle ↗
                           </span>
                         )}
@@ -169,7 +150,7 @@ export default function Hero() {
                   key={card.id}
                   onClick={() => setActive(index)}
                   aria-label={`Show card ${index + 1}`}
-                  className={`h-1.5 rounded-full transition-all duration-500 ${index === active
+                  className={`h-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none ${index === active
                       ? "w-8 bg-zinc-900"
                       : "w-1.5 bg-zinc-300 hover:bg-zinc-500"
                     }`}

@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 
-const geist = Geist({
-  variable: "--font-geist",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
+  // Wait briefly for the font instead of showing a fallback and swapping.
+  display: "block",
 });
 
 export const metadata: Metadata = {
-  title: "Ha Anna | Software Engineer · Computer Vision & ML",
+  title: "Ha Anna | AI Products & Computer Vision",
   description:
-    "Ha Anna is a software engineer and Computer Science & Engineering student at Sogang University in Seoul, with professional product development experience and a current focus on computer vision and machine learning.",
+    "Ha Anna is a software engineer in Seoul building AI products and computer vision projects. CS student at Sogang University.",
 };
 
 export default function RootLayout({
@@ -20,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={geist.variable}>
+    <html lang="en" className={montserrat.variable}>
       <body>{children}</body>
 
       <Script

@@ -25,7 +25,7 @@ export default async function Lately() {
                     </div>
 
                     <div>
-                        <h2 className="text-5xl font-medium tracking-tight md:text-7xl">
+                        <h2 className="text-5xl font-extrabold tracking-tight md:text-7xl">
                             lately
                         </h2>
 

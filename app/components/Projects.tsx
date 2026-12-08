@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Flower from "./Flower";
 
 type Project = {
   number: string;
@@ -9,30 +10,28 @@ type Project = {
   description: string;
   tech: string[];
   github?: string;
-  gradient: string;
-  visual: "conversation" | "knowledge" | "ascii" | "asl" | "cxr";
+  visual: "knowledge" | "ascii" | "asl" | "cxr";
 };
 
 const projects: Project[] = [
   {
     number: "01",
-    type: "CAPSTONE · COMPUTER VISION · IN PROGRESS",
+    type: "CAPSTONE · COMPUTER VISION",
     title: "VisionX CXR-CAD",
     description:
-      "A multi-label chest X-ray classification capstone using the NIH ChestX-ray14 dataset. I’m exploring medical image classification, class imbalance, model evaluation, and explainability, with deployment as part of the project direction. This is an academic research prototype.",
-    tech: ["Python", "PyTorch", "ChestX-ray14", "Computer Vision"],
-    gradient: "from-cyan-200 via-blue-200 to-violet-300",
+      "Problem: One chest X-ray can show several findings at once.\nApproach: An ensemble of DenseNet and EfficientNet models with heatmaps, served through FastAPI.\nResult: 0.848 mean AUROC on our internal test set. Research prototype, not for clinical use.\nMy role: I lead the team of five and work on model integration and deployment.",
+    tech: ["Python", "PyTorch", "FastAPI", "Streamlit", "Docker"],
     visual: "cxr",
   },
   {
     number: "02",
-    type: "REAL-TIME COMPUTER VISION · IN PROGRESS",
-    title: "ASL MediaPipe Recognition",
+    type: "BACKEND · DOCUMENT RETRIEVAL",
+    title: "Knowledge Agent",
     description:
-      "A real-time ASL alphabet recognition project using MediaPipe hand landmarks and neural network classification. Following my image-based CNN project, I’m exploring a different representation: classifying hand landmarks rather than full images.",
-    tech: ["JavaScript", "MediaPipe", "Machine Learning"],
-    gradient: "from-lime-200 via-yellow-100 to-cyan-200",
-    visual: "asl",
+      "Problem: Finding one answer inside long documents is slow.\nApproach: A FastAPI backend with vector search, reranking and a local model through Ollama.\nMy role: Solo project.",
+    tech: ["Python", "FastAPI", "ChromaDB", "Ollama", "Docker"],
+    github: "https://github.com/ha-anna/knowledge-agent",
+    visual: "knowledge",
   },
   {
     number: "03",
@@ -42,7 +41,6 @@ const projects: Project[] = [
       "A native webcam application that transforms live video frames into ASCII art. Built in C++ with openFrameworks, it brings together image processing and rendering in a real-time visual application.",
     tech: ["C++", "openFrameworks", "Image Processing"],
     github: "https://github.com/ha-anna/ASCII_art_app",
-    gradient: "from-violet-300 via-fuchsia-200 to-orange-200",
     visual: "ascii",
   },
   {
@@ -50,32 +48,10 @@ const projects: Project[] = [
     type: "DEEP LEARNING · UNIVERSITY PROJECT",
     title: "ASL Gesture Recognition",
     description:
-      "A convolutional neural network for ASL alphabet recognition, built as a university deep learning project. It explores preparing image data and training a gesture classifier, and provides the foundation for my follow-up work with MediaPipe.",
+      "A convolutional neural network for ASL alphabet recognition, built as a university deep learning project. It explores preparing image data and training a gesture classifier.",
     tech: ["Python", "PyTorch", "CNN", "Computer Vision"],
     github: "https://github.com/ha-anna/asl-alphabet-recognition",
-    gradient: "from-pink-200 via-orange-200 to-violet-300",
     visual: "asl",
-  },
-  {
-    number: "05",
-    type: "PROFESSIONAL EXPERIENCE · AI EDUCATION",
-    title: "AI Conversation Tutor",
-    description:
-      "Contributed to an AI-powered Korean language-learning product built around conversational practice. My work included backend infrastructure and application logic with Python and FastAPI, database services, and the systems supporting the learning experience.",
-    tech: ["Python", "FastAPI", "Flutter", "Firebase", "AWS"],
-    gradient: "from-cyan-200 via-violet-200 to-fuchsia-300",
-    visual: "conversation",
-  },
-  {
-    number: "06",
-    type: "BACKEND · DOCUMENT RETRIEVAL",
-    title: "Knowledge Agent",
-    description:
-      "A RAG backend built from scratch to explore document retrieval and backend architecture. The FastAPI service connects document extraction, chunking, embeddings, vector storage, and retrieval, with Ollama for local model inference.",
-    tech: ["Python", "FastAPI", "ChromaDB", "Ollama", "Docker"],
-    github: "https://github.com/ha-anna/knowledge-agent",
-    gradient: "from-violet-300 via-fuchsia-200 to-orange-200",
-    visual: "knowledge",
   },
 ];
 
@@ -97,7 +73,7 @@ export default function Projects() {
               01 — Selected work
             </p>
 
-            <h2 className="text-4xl font-medium tracking-[-0.05em] sm:text-5xl md:text-7xl">
+            <h2 className="text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl md:text-6xl">
               Software, vision,
               <br />
               <span className="text-zinc-400">and what’s underneath.</span>
@@ -164,7 +140,7 @@ export default function Projects() {
                 {project.title}
               </h3>
 
-              <p className="text-sm leading-6 text-zinc-500 sm:text-base sm:leading-7">
+              <p className="whitespace-pre-line text-sm leading-6 text-zinc-500 sm:text-base sm:leading-7">
                 {project.description}
               </p>
 
@@ -184,7 +160,7 @@ export default function Projects() {
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-7 inline-block text-sm font-medium transition-colors hover:text-violet-600 sm:mt-9"
+                  className="mt-7 inline-block text-sm font-medium transition-colors hover:underline sm:mt-9"
                 >
                   View repository ↗
                 </a>
@@ -209,65 +185,26 @@ function ProjectVisual({
 }) {
   return (
     <div
-      className={`relative aspect-[4/3] w-full min-w-0 overflow-hidden rounded-[2rem] bg-gradient-to-br ${project.gradient} p-3 shadow-2xl sm:rounded-[2.5rem] sm:p-5 md:p-8`}
+      className={`relative flex min-h-[360px] w-full flex-col sm:aspect-[4/3] min-w-0 overflow-hidden rounded-[2rem] bg-accent p-3 sm:rounded-[2.5rem] sm:p-5 md:p-8`}
     >
-      {/* Soft glass layer */}
-      <div className="absolute inset-0 bg-white/10 backdrop-blur-[1px]" />
+      <Flower className="absolute -right-16 -top-16 h-56 w-56 text-white sm:h-72 sm:w-72" />
 
-      {/* Light */}
-      <div className="absolute -right-24 -top-24 h-60 w-60 rounded-full bg-white/50 blur-2xl [transform:translateZ(0)] sm:h-80 sm:w-80 sm:blur-3xl" />
-
-      <div className="absolute -bottom-24 -left-24 h-60 w-60 rounded-full bg-white/30 blur-2xl [transform:translateZ(0)] sm:h-80 sm:w-80 sm:blur-3xl" />
-
-      <div className="relative flex h-full w-full min-w-0 items-center justify-center">
-        {project.visual === "cxr" && <CxrVisual />}
-        {project.visual === "conversation" && <ConversationVisual />}
-        {project.visual === "knowledge" && <KnowledgeVisual />}
-        {project.visual === "ascii" && <AsciiVisual />}
-        {project.visual === "asl" && <AslVisual />}
+      <div className="relative flex w-full min-w-0 flex-1 items-center justify-center py-3">
+        {/* Every project gets the same black card. Only the tilt alternates. */}
+        <div
+          className={`relative flex h-[300px] w-[90%] max-w-[480px] flex-col justify-center overflow-hidden rounded-[1.5rem] bg-black text-white shadow-2xl sm:h-[340px] sm:w-[82%] sm:rounded-[2rem] xl:h-[380px] ${
+            Number(project.number) % 2 ? "-rotate-2" : "rotate-2"
+          }`}
+        >
+          {project.visual === "cxr" && <CxrVisual />}
+          {project.visual === "knowledge" && <KnowledgeVisual />}
+          {project.visual === "ascii" && <AsciiVisual />}
+          {project.visual === "asl" && <AslVisual />}
+        </div>
       </div>
 
       <div className="absolute bottom-4 left-5 text-[10px] font-medium text-zinc-700/60 sm:bottom-6 sm:left-7 sm:text-xs">
         {project.number}
-      </div>
-    </div>
-  );
-}
-
-/* -------------------------------
-   Professional experience
--------------------------------- */
-
-function ConversationVisual() {
-  return (
-    <div className="relative h-[78%] w-[88%] max-w-[500px] sm:w-[78%]">
-      <div className="absolute right-0 top-0 max-w-[78%] rounded-[1.25rem] rounded-tr-md border border-white/70 bg-white/40 p-3 shadow-xl backdrop-blur-md sm:rounded-[1.5rem] sm:p-5 sm:backdrop-blur-xl">
-        <div className="mb-1.5 text-[8px] uppercase tracking-[0.15em] text-violet-500 sm:mb-2 sm:text-[9px]">
-          AI tutor
-        </div>
-
-        <p className="text-xs leading-5 text-zinc-800 sm:text-sm sm:leading-6">
-          오늘은 무엇을 하고 싶어요?
-        </p>
-      </div>
-
-      <div className="absolute bottom-10 left-0 max-w-[78%] rounded-[1.25rem] rounded-bl-md border border-white/70 bg-zinc-900/90 p-3 text-white shadow-xl sm:bottom-16 sm:rounded-[1.5rem] sm:p-5">
-        <div className="mb-1.5 text-[8px] uppercase tracking-[0.15em] text-cyan-300 sm:mb-2 sm:text-[9px]">
-          learner
-        </div>
-
-        <p className="text-xs leading-5 sm:text-sm sm:leading-6">
-          카페에 가고 싶어요.
-        </p>
-      </div>
-
-      {/* Connection */}
-      <div className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-white/20 text-lg backdrop-blur-md sm:h-24 sm:w-24 sm:text-2xl sm:backdrop-blur-xl">
-        ✦
-      </div>
-
-      <div className="absolute bottom-0 right-0 text-[7px] uppercase tracking-[0.12em] text-zinc-700/50 sm:text-[9px] sm:tracking-[0.18em]">
-        conversation · practice · feedback
       </div>
     </div>
   );
@@ -279,31 +216,31 @@ function ConversationVisual() {
 
 function KnowledgeVisual() {
   return (
-    <div className="w-[88%] max-w-[500px] rotate-[2deg] rounded-[1.5rem] border border-white/60 bg-zinc-950/90 p-4 font-mono text-[9px] text-zinc-300 shadow-2xl sm:w-[78%] sm:rounded-[2rem] sm:p-6 sm:text-xs">
+    <div className="p-5 font-mono text-[9px] text-zinc-300 sm:p-8 sm:text-xs">
       <div className="mb-4 flex justify-between sm:mb-6">
-        <span className="text-violet-300">knowledge-agent</span>
+        <span className="text-accent">knowledge-agent</span>
         <span className="text-zinc-600">RAG</span>
       </div>
 
       <div className="space-y-3 sm:space-y-4">
         <div>
           <span className="text-zinc-600">01</span>{" "}
-          <span className="text-cyan-300">POST</span> /documents
+          <span className="text-accent">POST</span> /documents
         </div>
 
         <div>
           <span className="text-zinc-600">02</span>{" "}
-          <span className="text-violet-300">chunk</span>(document)
+          <span className="text-accent">chunk</span>(document)
         </div>
 
         <div>
           <span className="text-zinc-600">03</span>{" "}
-          <span className="text-fuchsia-300">embed</span>(chunks)
+          <span className="text-accent">embed</span>(chunks)
         </div>
 
         <div>
           <span className="text-zinc-600">04</span>{" "}
-          <span className="text-cyan-300">search</span>(query)
+          <span className="text-accent">search</span>(query)
         </div>
       </div>
 
@@ -312,9 +249,9 @@ function KnowledgeVisual() {
           retrieved context
         </span>
 
-        <div className="mt-2 h-1.5 w-3/4 rounded-full bg-violet-400/60 sm:mt-3 sm:h-2" />
-        <div className="mt-1.5 h-1.5 w-1/2 rounded-full bg-cyan-300/40 sm:mt-2 sm:h-2" />
-        <div className="mt-1.5 h-1.5 w-2/3 rounded-full bg-fuchsia-400/40 sm:mt-2 sm:h-2" />
+        <div className="mt-2 h-1.5 w-3/4 rounded-full bg-accent/60 sm:mt-3 sm:h-2" />
+        <div className="mt-1.5 h-1.5 w-1/2 rounded-full bg-accent/40 sm:mt-2 sm:h-2" />
+        <div className="mt-1.5 h-1.5 w-2/3 rounded-full bg-accent/40 sm:mt-2 sm:h-2" />
       </div>
     </div>
   );
@@ -354,11 +291,28 @@ const asciiArt = `
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛
 `;
 
-function AsciiVisual() {
-  return (
-    <div className="group relative flex h-[260px] w-full max-w-[500px] items-center justify-center overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#171329] via-[#21183b] to-[#102c3d] sm:h-[80%] sm:rounded-[2rem] md:h-[70%]">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(103,232,249,0.14),transparent_55%)]" />
+// Put the video in public/ and set this to "/ascii-camera.mp4".
+// While it is empty, the ASCII drawing is shown instead.
+const asciiVideo: string = "";
 
+function AsciiVisual() {
+  if (asciiVideo) {
+    return (
+      <video
+        src={asciiVideo}
+        autoPlay
+        muted
+        loop
+        playsInline
+        controls
+        aria-label="ASCII Art Camera demo"
+        className="h-full w-full object-contain"
+      />
+    );
+  }
+
+  return (
+    <div className="group relative flex h-full w-full items-center justify-center overflow-hidden">
       <pre
         className="
           relative z-10
@@ -369,24 +323,23 @@ function AsciiVisual() {
           text-[5px]
           leading-[5px]
           tracking-[-0.1px]
-          text-[#d8f7ff]/90
+          text-accent
           will-change-transform
           transition-[transform,color,filter]
           duration-1000
           ease-out
           group-hover:scale-[1.08]
           group-hover:text-white
-          group-hover:drop-shadow-[0_0_24px_rgba(103,232,249,0.35)]
           sm:text-[7px]
           sm:leading-[7px]
-          md:text-[10px]
-          md:leading-[10px]
+          xl:text-[10px]
+          xl:leading-[10px]
         "
       >
         {asciiArt}
       </pre>
 
-      <div className="absolute bottom-4 left-4 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-2.5 py-1.5 text-[8px] uppercase tracking-[0.12em] text-cyan-200 backdrop-blur-md sm:bottom-5 sm:left-5 sm:px-3 sm:text-[9px] sm:tracking-[0.15em]">
+      <div className="absolute bottom-4 left-4 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1.5 text-[8px] uppercase tracking-[0.12em] text-accent backdrop-blur-md sm:bottom-5 sm:left-5 sm:px-3 sm:text-[9px] sm:tracking-[0.15em]">
         live camera → ASCII
       </div>
     </div>
@@ -397,41 +350,44 @@ function AsciiVisual() {
    ASL Recognition
 -------------------------------- */
 
+// A hand signing the ASL letter L, drawn as a grid of "pixels".
+// Each entry is column,row,radius,opacity.
+const aslDots = "16,3,0.35,0.73 17,3,0.42,0.9 18,3,0.38,0.8 19,3,0.18,0.45 15,4,0.34,0.7 16,4,0.46,1.0 17,4,0.46,1.0 18,4,0.46,1.0 19,4,0.4,0.85 15,5,0.41,0.85 16,5,0.46,1.0 17,5,0.46,1.0 18,5,0.46,1.0 19,5,0.45,0.96 15,6,0.41,0.86 16,6,0.46,1.0 17,6,0.46,1.0 18,6,0.46,1.0 19,6,0.44,0.95 15,7,0.41,0.86 16,7,0.46,1.0 17,7,0.46,1.0 18,7,0.46,1.0 19,7,0.44,0.95 15,8,0.41,0.86 16,8,0.46,1.0 17,8,0.46,1.0 18,8,0.46,1.0 19,8,0.44,0.95 15,9,0.41,0.86 16,9,0.46,1.0 17,9,0.46,1.0 18,9,0.46,1.0 19,9,0.44,0.95 15,10,0.41,0.86 16,10,0.46,1.0 17,10,0.46,1.0 18,10,0.46,1.0 19,10,0.44,0.95 15,11,0.41,0.86 16,11,0.46,1.0 17,11,0.46,1.0 18,11,0.46,1.0 19,11,0.44,0.95 15,12,0.41,0.86 16,12,0.46,1.0 17,12,0.46,1.0 18,12,0.46,1.0 19,12,0.44,0.95 15,13,0.41,0.86 16,13,0.46,1.0 17,13,0.46,1.0 18,13,0.46,1.0 19,13,0.44,0.95 12,14,0.2,0.47 13,14,0.28,0.59 14,14,0.2,0.47 15,14,0.41,0.86 16,14,0.46,1.0 17,14,0.46,1.0 18,14,0.46,1.0 19,14,0.44,0.95 8,15,0.21,0.49 9,15,0.33,0.68 10,15,0.3,0.62 11,15,0.22,0.5 12,15,0.4,0.84 13,15,0.41,0.86 14,15,0.33,0.69 15,15,0.41,0.86 16,15,0.46,1.0 17,15,0.46,1.0 18,15,0.46,1.0 19,15,0.44,0.95 5,16,0.16,0.43 6,16,0.21,0.49 8,16,0.37,0.76 9,16,0.38,0.8 10,16,0.35,0.73 11,16,0.31,0.65 12,16,0.41,0.86 13,16,0.41,0.86 14,16,0.33,0.69 15,16,0.41,0.86 16,16,0.46,1.0 17,16,0.46,1.0 18,16,0.46,1.0 19,16,0.44,0.95 4,17,0.19,0.46 5,17,0.35,0.72 6,17,0.35,0.73 7,17,0.25,0.54 8,17,0.38,0.79 9,17,0.38,0.8 10,17,0.36,0.75 11,17,0.3,0.63 12,17,0.41,0.86 13,17,0.41,0.86 14,17,0.33,0.69 15,17,0.41,0.86 16,17,0.46,1.0 17,17,0.46,1.0 18,17,0.46,1.0 19,17,0.44,0.95 4,18,0.27,0.57 5,18,0.35,0.73 6,18,0.35,0.73 7,18,0.25,0.55 8,18,0.37,0.77 9,18,0.38,0.8 10,18,0.37,0.76 11,18,0.29,0.61 12,18,0.41,0.86 13,18,0.41,0.86 14,18,0.33,0.69 15,18,0.41,0.86 16,18,0.46,1.0 17,18,0.46,1.0 18,18,0.46,1.0 19,18,0.44,0.95 25,18,0.29,0.6 26,18,0.29,0.61 4,19,0.24,0.52 5,19,0.35,0.73 6,19,0.35,0.73 7,19,0.27,0.57 8,19,0.36,0.74 9,19,0.38,0.8 10,19,0.37,0.77 11,19,0.28,0.6 12,19,0.41,0.86 13,19,0.41,0.86 14,19,0.33,0.69 15,19,0.41,0.86 16,19,0.46,1.0 17,19,0.46,1.0 18,19,0.46,1.0 19,19,0.44,0.96 23,19,0.22,0.5 24,19,0.41,0.86 25,19,0.44,0.95 26,19,0.44,0.95 27,19,0.41,0.86 4,20,0.19,0.46 5,20,0.35,0.73 6,20,0.35,0.73 7,20,0.29,0.6 8,20,0.34,0.7 9,20,0.38,0.8 10,20,0.37,0.78 11,20,0.28,0.58 12,20,0.41,0.86 13,20,0.41,0.86 14,20,0.34,0.71 15,20,0.39,0.82 16,20,0.46,1.0 17,20,0.46,1.0 18,20,0.46,1.0 19,20,0.44,0.94 22,20,0.29,0.6 23,20,0.43,0.92 24,20,0.44,0.95 25,20,0.44,0.95 26,20,0.44,0.95 27,20,0.44,0.95 28,20,0.3,0.63 5,21,0.35,0.72 6,21,0.35,0.73 7,21,0.3,0.64 8,21,0.32,0.66 9,21,0.38,0.8 10,21,0.38,0.79 11,21,0.27,0.58 12,21,0.41,0.86 13,21,0.41,0.86 14,21,0.39,0.82 15,21,0.3,0.62 16,21,0.45,0.96 17,21,0.46,1.0 18,21,0.46,0.99 19,21,0.33,0.68 21,21,0.35,0.72 22,21,0.44,0.94 23,21,0.44,0.95 24,21,0.44,0.95 25,21,0.44,0.95 26,21,0.44,0.95 27,21,0.44,0.95 28,21,0.31,0.64 5,22,0.34,0.7 6,22,0.35,0.73 7,22,0.32,0.67 8,22,0.3,0.62 9,22,0.38,0.8 10,22,0.38,0.79 11,22,0.27,0.57 12,22,0.4,0.85 13,22,0.41,0.86 14,22,0.41,0.86 15,22,0.34,0.71 16,22,0.25,0.54 17,22,0.32,0.67 18,22,0.27,0.57 19,22,0.19,0.46 20,22,0.39,0.82 21,22,0.44,0.95 22,22,0.44,0.95 23,22,0.44,0.95 24,22,0.44,0.95 25,22,0.44,0.95 26,22,0.44,0.95 27,22,0.42,0.88 28,22,0.17,0.43 5,23,0.31,0.65 6,23,0.35,0.73 7,23,0.34,0.71 8,23,0.25,0.55 9,23,0.38,0.79 10,23,0.38,0.8 11,23,0.3,0.63 12,23,0.32,0.66 13,23,0.4,0.84 14,23,0.39,0.82 15,23,0.27,0.58 16,23,0.37,0.77 17,23,0.34,0.7 18,23,0.29,0.61 19,23,0.42,0.89 20,23,0.44,0.95 21,23,0.44,0.95 22,23,0.44,0.95 23,23,0.44,0.95 24,23,0.44,0.95 25,23,0.44,0.95 26,23,0.38,0.79 27,23,0.17,0.44 5,24,0.18,0.45 6,24,0.32,0.66 7,24,0.32,0.67 8,24,0.22,0.5 9,24,0.26,0.56 10,24,0.29,0.6 11,24,0.26,0.55 12,24,0.3,0.63 13,24,0.28,0.58 14,24,0.28,0.59 15,24,0.36,0.75 16,24,0.32,0.67 17,24,0.33,0.69 18,24,0.43,0.93 19,24,0.44,0.95 20,24,0.44,0.95 21,24,0.44,0.95 22,24,0.44,0.95 23,24,0.44,0.95 24,24,0.44,0.94 25,24,0.33,0.69 6,25,0.19,0.46 7,25,0.3,0.64 8,25,0.37,0.78 9,25,0.39,0.81 10,25,0.37,0.78 11,25,0.39,0.82 12,25,0.4,0.83 13,25,0.4,0.83 14,25,0.38,0.8 15,25,0.29,0.6 16,25,0.37,0.78 17,25,0.44,0.95 18,25,0.44,0.95 19,25,0.44,0.95 20,25,0.44,0.95 21,25,0.44,0.95 22,25,0.44,0.95 23,25,0.42,0.9 24,25,0.27,0.57 7,26,0.37,0.78 8,26,0.4,0.83 9,26,0.4,0.83 10,26,0.4,0.83 11,26,0.4,0.83 12,26,0.4,0.83 13,26,0.4,0.83 14,26,0.29,0.6 15,26,0.4,0.85 16,26,0.44,0.95 17,26,0.44,0.95 18,26,0.44,0.95 19,26,0.44,0.95 20,26,0.44,0.95 21,26,0.44,0.95 22,26,0.4,0.84 23,26,0.2,0.47 7,27,0.25,0.54 8,27,0.39,0.83 9,27,0.4,0.83 10,27,0.4,0.83 11,27,0.4,0.83 12,27,0.4,0.83 13,27,0.38,0.8 14,27,0.31,0.65 15,27,0.44,0.95 16,27,0.44,0.95 17,27,0.44,0.95 18,27,0.44,0.95 19,27,0.44,0.95 20,27,0.44,0.94 21,27,0.36,0.74 8,28,0.35,0.72 9,28,0.4,0.83 10,28,0.4,0.83 11,28,0.4,0.83 12,28,0.4,0.83 13,28,0.38,0.8 14,28,0.31,0.65 15,28,0.44,0.95 16,28,0.44,0.95 17,28,0.44,0.95 18,28,0.44,0.95 19,28,0.43,0.92 20,28,0.3,0.63 8,29,0.29,0.61 9,29,0.4,0.83 10,29,0.4,0.83 11,29,0.4,0.83 12,29,0.4,0.83 13,29,0.4,0.83 14,29,0.28,0.59 15,29,0.41,0.86 16,29,0.44,0.95 17,29,0.44,0.95 18,29,0.42,0.89 19,29,0.23,0.52 8,30,0.31,0.64 9,30,0.4,0.83 10,30,0.4,0.83 11,30,0.4,0.83 12,30,0.4,0.83 13,30,0.4,0.83 14,30,0.38,0.8 15,30,0.28,0.59 16,30,0.32,0.66 17,30,0.32,0.66 18,30,0.17,0.43 8,31,0.33,0.68 9,31,0.4,0.83 10,31,0.4,0.83 11,31,0.4,0.83 12,31,0.4,0.83 13,31,0.4,0.83 14,31,0.4,0.83 15,31,0.39,0.83 16,31,0.38,0.79 17,31,0.34,0.71 8,32,0.34,0.71 9,32,0.4,0.83 10,32,0.4,0.83 11,32,0.4,0.83 12,32,0.4,0.83 13,32,0.4,0.83 14,32,0.4,0.83 15,32,0.4,0.83 16,32,0.4,0.83 17,32,0.35,0.73 8,33,0.36,0.74 9,33,0.4,0.83 10,33,0.4,0.83 11,33,0.4,0.83 12,33,0.4,0.83 13,33,0.4,0.83 14,33,0.4,0.83 15,33,0.4,0.83 16,33,0.4,0.83 17,33,0.34,0.7 8,34,0.37,0.77 9,34,0.4,0.83 10,34,0.4,0.83 11,34,0.4,0.83 12,34,0.4,0.83 13,34,0.4,0.83 14,34,0.4,0.83 15,34,0.4,0.83 16,34,0.4,0.83 17,34,0.32,0.67 8,35,0.38,0.79 9,35,0.4,0.83 10,35,0.4,0.83 11,35,0.4,0.83 12,35,0.4,0.83 13,35,0.4,0.83 14,35,0.4,0.83 15,35,0.4,0.83 16,35,0.4,0.83 17,35,0.3,0.63"
+  .split(" ")
+  .map((dot) => dot.split(",").map(Number));
+
 function AslVisual() {
   return (
-    <div className="relative flex h-[72%] w-[85%] max-w-[430px] items-center justify-center rounded-[1.5rem] border border-white/60 bg-white/20 shadow-2xl backdrop-blur-md sm:h-[80%] sm:w-[75%] sm:rounded-[2rem] sm:backdrop-blur-xl">
-      <div className="text-center">
-        <div className="text-[64px] leading-none sm:text-[80px] md:text-[100px]">
-          🤟
-        </div>
+    <div className="group relative flex h-full w-full items-center justify-center">
+      <svg
+        role="img"
+        aria-label="Dot illustration of a hand signing the letter L in ASL"
+        viewBox="0 0 30 36"
+        className="mb-9 h-[74%] translate-x-1 fill-accent transition-transform duration-1000 ease-out group-hover:scale-[1.06]"
+      >
+        {aslDots.map(([x, y, radius, opacity]) => (
+          <circle key={`${x}-${y}`} cx={x + 0.5} cy={y + 0.5} r={radius} fillOpacity={opacity} />
+        ))}
+      </svg>
 
-        <div className="mt-4 text-[9px] font-medium uppercase tracking-[0.15em] text-zinc-700/60 sm:mt-5 sm:text-xs sm:tracking-[0.2em]">
-          gesture detected
-        </div>
-
-        <div className="mt-1.5 text-2xl font-medium tracking-[-0.05em] text-zinc-900 sm:mt-2 sm:text-3xl">
-          ASL recognition
-        </div>
+      <div className="absolute bottom-4 left-4 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1.5 text-[8px] uppercase tracking-[0.12em] text-accent sm:bottom-5 sm:left-5 sm:px-3 sm:text-[9px] sm:tracking-[0.15em]">
+        hand sign → letter L
       </div>
-
-      <div className="absolute left-4 top-4 h-2.5 w-2.5 rounded-full bg-[#d9ff4a] sm:left-6 sm:top-6 sm:h-3 sm:w-3" />
-
-      <div className="absolute bottom-5 right-5 h-3 w-3 rounded-full bg-violet-500 sm:bottom-7 sm:right-7 sm:h-4 sm:w-4" />
     </div>
   );
 }
 
 function CxrVisual() {
   return (
-    <div className="w-[88%] max-w-[480px] rounded-[1.5rem] border border-white/50 bg-zinc-950/90 p-5 text-white shadow-2xl sm:p-8">
-      <p className="text-xs uppercase tracking-[0.18em] text-cyan-200">VisionX CXR-CAD</p>
+    <div className="p-5 sm:p-8">
+      <p className="text-xs uppercase tracking-[0.18em] text-accent">VisionX CXR-CAD</p>
       <h4 className="mt-5 text-2xl font-medium tracking-tight sm:text-4xl">Learning from<br />medical images.</h4>
       <div className="mt-6 space-y-3 border-t border-white/15 pt-5 text-xs text-zinc-300 sm:text-sm">
         <p>01 — Chest X-ray data</p>
         <p>02 — Multi-label classification</p>
         <p>03 — Evaluation &amp; explainability</p>
       </div>
-      <p className="mt-6 text-[10px] uppercase tracking-widest text-zinc-400">Academic capstone · In progress</p>
+      <p className="mt-6 text-[10px] uppercase tracking-widest text-zinc-400">Academic capstone · Research prototype</p>
     </div>
   );
 }
