@@ -1,3 +1,21 @@
+const experience = [
+  {
+    period: "Aug 2024 – Present",
+    role: "Computer Science & Engineering, Sogang University",
+    text: "Academic Excellence Award for the top 1% in Fall 2024. Leading the VisionX capstone team and co-hosting freeCodeCamp Seoul. Expected graduation August 2028.",
+  },
+  {
+    period: "Jan – Aug 2024",
+    role: "University preparation and community",
+    text: "Studied math on my own and prepared my university application. Co-hosted freeCodeCamp Seoul, where I spent a lot of time networking and supporting the community. Also learned Korean Sign Language.",
+  },
+  {
+    period: "Jun 2023 – Jan 2024",
+    role: "Software Engineer, Learn Korean In Korean",
+    text: "Maintained and added features to a Korean learning web service with Vue, Nuxt and Node.js. Helped design and build a new AI conversation app in Flutter, including automated testing and deployment with GitHub Actions.",
+  },
+];
+
 export default function About() {
   return (
     <section
@@ -18,21 +36,38 @@ export default function About() {
 
           <div className="mt-10 space-y-6 text-base leading-7 text-zinc-500 md:text-lg md:leading-8">
             <p>
-              I started in English Studies and found my way into software by building things. That became professional work across web, mobile, backend, and AI-powered educational products — including a Korean conversation-learning platform.
+              I started out studying English and taught myself to code. That detour turned into professional software work, and eventually sent me back to university to learn what&apos;s underneath.
             </p>
 
             <p>
-              Working on real products made me want a deeper technical foundation. I&apos;m now studying Computer Science &amp; Engineering at Sogang University in Seoul, with a current focus on deep learning, applied mathematics, and computer vision.
-            </p>
-
-            <p>
-              My current projects include VisionX, a chest X-ray classification capstone, and real-time ASL recognition with MediaPipe. Alongside them, I build in C++ and Python and explore how models and application code fit together. I want to make software that is useful, accessible, and well-engineered.
-            </p>
-
-            <p>
-              I also help organize weekly freeCodeCamp Seoul meetups and take part in local tech events. I&apos;m looking for software engineering internship opportunities, particularly on teams working with machine learning or computer vision, where I can contribute my development experience while growing my technical depth.
+              I speak Polish, English and Korean (TOPIK Level 5). I also co-host{" "}
+              <a
+                href="https://www.meetup.com/fccseoul/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-sm focus-visible:outline-2 focus-visible:outline-black"
+              >
+                <span className="text-black underline decoration-accent decoration-4 underline-offset-4 group-hover:bg-accent">freeCodeCamp Seoul</span>
+              </a>
+              , so come say hi.
             </p>
           </div>
+
+          <h3 className="mt-16 text-xs font-medium uppercase tracking-[0.2em] text-zinc-500">
+            Experience &amp; education
+          </h3>
+
+          <ol className="mt-6 border-t border-zinc-200">
+            {experience.map((job) => (
+              <li key={job.period} className="grid gap-2 border-b border-zinc-200 py-6 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                <span className="text-sm text-zinc-500">{job.period}</span>
+                <div>
+                  <p className="font-extrabold">{job.role}</p>
+                  <p className="mt-2 text-sm leading-6 text-zinc-500">{job.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

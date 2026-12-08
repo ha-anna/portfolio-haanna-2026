@@ -4,7 +4,7 @@ import Projects from "./components/Projects";
 import About from "./components/About";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer"
-import Lately from "./components/Lately";
+import Cases from "./components/Cases";
 
 
 
@@ -14,7 +14,7 @@ export default function Home() {
       <Header />
       <Hero />
       <Projects />
-      <Lately />
+      <Cases />
       <About />
       <Contact />
       <Footer />
