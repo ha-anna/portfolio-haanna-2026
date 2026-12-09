@@ -133,7 +133,7 @@ export default function Hero() {
 
                         {isFront && (
                           <span className="text-xs opacity-70">
-                            click to shuffle ↗
+                            click to shuffle &#x2197;&#xFE0E;
                           </span>
                         )}
                       </div>
@@ -171,7 +171,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               className="transition-colors hover:text-zinc-900"
             >
-              GitHub ↗
+              GitHub &#x2197;&#xFE0E;
             </a>
 
             <a
@@ -180,7 +180,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               className="transition-colors hover:text-zinc-900"
             >
-              LinkedIn ↗
+              LinkedIn &#x2197;&#xFE0E;
             </a>
           </div>
         </div>

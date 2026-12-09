@@ -28,11 +28,7 @@ export default function Contact() {
             href="mailto:anna@haanna.com"
             className="group mt-10 inline-flex items-center gap-3 border-b border-black pb-1 text-lg font-medium"
           >
-            anna@haanna.com
-
-            <span className="transition-transform duration-300 group-hover:translate-x-1">
-              ↗
-            </span>
+            anna@haanna.com&#x2197;&#xFE0E;
           </a>
 
           <div className="mt-16 flex gap-6 text-sm text-black/70">
@@ -42,7 +38,7 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="transition-colors hover:text-black"
             >
-              GitHub ↗
+              GitHub&#x2197;&#xFE0E;
             </a>
 
             <a
@@ -51,7 +47,7 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="transition-colors hover:text-black"
             >
-              LinkedIn ↗
+              LinkedIn &#x2197;&#xFE0E;
             </a>
           </div>
         </div>

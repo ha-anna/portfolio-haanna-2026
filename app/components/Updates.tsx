@@ -257,7 +257,7 @@ export default function Updates() {
         <div className="mt-5 flex items-center justify-between px-2 text-[10px] uppercase tracking-[0.15em] text-zinc-400">
           <span>Updated occasionally</span>
           <span className="hidden sm:block">
-            No newsletter. No posting schedule. Just things I&apos;m doing. ↗
+            No newsletter. No posting schedule. Just things I&apos;m doing. &#x2197;&#xFE0E;
           </span>
         </div>
       </div>

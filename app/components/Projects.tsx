@@ -141,7 +141,7 @@ export default function Projects() {
                           : "-translate-x-2 opacity-0"
                         }`}
                     >
-                      ↗
+                      &#x2197;&#xFE0E;
                     </span>
                   </button>
                 );
@@ -189,7 +189,7 @@ export default function Projects() {
                   rel="noopener noreferrer"
                   className="mt-7 inline-block text-sm font-medium transition-colors hover:underline sm:mt-9"
                 >
-                  View repository ↗
+                  View repository &#x2197;&#xFE0E;
                 </a>
               )}
             </div>

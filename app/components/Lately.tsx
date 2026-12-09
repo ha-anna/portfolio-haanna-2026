@@ -59,7 +59,7 @@ export default async function Lately() {
 
                             {/* Arrow */}
                             <div className="flex h-8 w-8 shrink-0 items-center justify-center self-start rounded-full border border-current/10 text-sm text-zinc-500 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:border-current/30 group-hover:text-current">
-                                ↗
+                                &#x2197;&#xFE0E;
                             </div>
                         </a>
                     ))}

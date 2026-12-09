@@ -388,7 +388,7 @@ export default function PdfDeck({ file, title }: { file: string; title: string }
 
       <div className="mt-4 flex items-center justify-between gap-4 text-sm">
         <a href={file} target="_blank" rel="noopener noreferrer" className="font-medium hover:underline">
-          Open PDF ↗
+          Open PDF &#x2197;&#xFE0E;
         </a>
 
         <div className="flex items-center gap-3">
