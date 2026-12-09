@@ -31,6 +31,8 @@ export type Content = {
     intro: string;
     cards: { eyebrow: string; title: string; description: string; link?: { label: string; href: string } }[];
     shuffle: string;
+    deckLabel: string;
+    cardStatus: string;
     cardLabel: string;
     scroll: string;
   };
@@ -106,7 +108,7 @@ const en: Content = {
     switchLang: "ko",
   },
   hero: {
-    eyebrow: ["Software Engineer", "AI Products & Computer Vision"],
+    eyebrow: ["Product Engineering", "Applied AI & Computer Vision"],
     greeting: "Hi, I’m Anna.",
     headlineBefore: "I make computers",
     headlineHighlight: "look at things.",
@@ -120,10 +122,10 @@ const en: Content = {
           "I studied English, moved from Poland to Seoul, taught myself to code and worked as an engineer before starting computer science at Sogang.",
       },
       {
-        eyebrow: "02 — IDEAS",
-        title: "Tech for people.",
+        eyebrow: "02 — CRAFT",
+        title: "Design and code, together.",
         description:
-          "I care about tools that lower communication barriers. I studied Korean Sign Language, and I like building things that are useful and fun to use.",
+          "I build the backend and the interface, and I care how the whole thing feels to use. Good products need both.",
       },
       {
         eyebrow: "03 — IN SEOUL",
@@ -133,7 +135,9 @@ const en: Content = {
         link: { label: "Meetup page", href: "https://www.meetup.com/fccseoul/" },
       },
     ],
-    shuffle: "click to shuffle",
+    shuffle: "swipe or click",
+    deckLabel: "About me, in three cards",
+    cardStatus: "Card {n} of {total}: {title}",
     cardLabel: "Show card {n}",
     scroll: "Scroll to explore",
   },
@@ -154,7 +158,7 @@ const en: Content = {
         problem:
           "Medical AI often gives a score and no reason, so nobody can tell whether it looked at the right place.",
         work:
-          "I led a team of five building a tool that scores a chest X-ray for 14 findings and shows where the model looked. I built the server, the dashboard and the deployment. I also found a bug that made the heatmaps ignore most of the model, and fixed it.",
+          "I led a team of five building a tool that scores a chest X-ray for 14 findings and shows where the model looked. I built the dashboard and a faster backend, and ran the whole deployment on a server I set up, with Docker and a CI pipeline with rollback. I also found a bug that made the heatmaps ignore most of the model, and fixed it.",
         status:
           "A scan is scored in under half a second. Research prototype, not for diagnosis.",
       },
@@ -217,12 +221,12 @@ const en: Content = {
     },
   },
   about: {
-    label: "03 — About",
+    label: "02 — About",
     heading: "From building products to understanding the systems behind them.",
     intro:
       "I started out studying English and taught myself to code. That detour turned into professional software work, and eventually sent me back to university to learn what's underneath.",
     languages: "I speak Polish (Native), English (C2) and Korean (C1).",
-    meetupBefore: "Most of the Sundays, I also co-host",
+    meetupBefore: "Most Sundays, I also co-host",
     meetupLink: "freeCodeCamp Seoul",
     meetupAfter: ", so come say hi.",
     experienceHeading: "Experience & education",
@@ -230,7 +234,7 @@ const en: Content = {
       {
         period: "Aug 2024 – Present",
         role: "Computer Science & Engineering, Sogang University",
-        text: "Academic Excellence Award for the top 1% in Fall 2024. Leading the VisionX capstone team and co-hosting freeCodeCamp Seoul. Expected graduation August 2028.",
+        text: "Academic Excellence Award for the top 1% in Fall 2024. Leading the VisionX capstone team. Expected graduation August 2028.",
       },
       {
         period: "Jan – Aug 2024",
@@ -245,7 +249,7 @@ const en: Content = {
     ],
   },
   contact: {
-    label: "04 — Contact",
+    label: "03 — Contact",
     heading: "Let’s build something useful.",
     text: "I’m looking for product engineering and applied AI internships in Korea. Building something people should try? I’d love to hear about it.",
   },
@@ -273,7 +277,7 @@ const ko: Content = {
     switchLang: "en",
   },
   hero: {
-    eyebrow: ["소프트웨어 엔지니어", "AI 프로덕트 & 컴퓨터 비전"],
+    eyebrow: ["프로덕트 엔지니어링", "응용 AI & 컴퓨터 비전"],
     greeting: "안녕하세요, 안나예요.",
     headlineBefore: "컴퓨터에",
     headlineHighlight: "눈을 달아줘요.",
@@ -287,10 +291,10 @@ const ko: Content = {
           "영어를 전공했고, 폴란드에서 서울로 왔어요. 코딩을 독학해 개발자로 일한 뒤, 서강대에서 컴퓨터공학을 공부하고 있어요.",
       },
       {
-        eyebrow: "02 — 생각",
-        title: "사람을 위한 기술.",
+        eyebrow: "02 — 만드는 방식",
+        title: "디자인도 코드도.",
         description:
-          "소통의 벽을 낮추는 도구에 관심이 많아요. 한국수어를 공부했고, 쓸모 있으면서 쓰는 재미도 있는 걸 만들고 싶어요.",
+          "백엔드와 인터페이스를 모두 만들고, 제품 전체가 쓰는 느낌까지 신경 써요. 좋은 제품에는 둘 다 필요해요.",
       },
       {
         eyebrow: "03 — 서울에서",
@@ -300,7 +304,9 @@ const ko: Content = {
         link: { label: "밋업 페이지 보기", href: "https://www.meetup.com/fccseoul/" },
       },
     ],
-    shuffle: "눌러서 넘기기",
+    shuffle: "밀거나 눌러서 넘기기",
+    deckLabel: "저에 대한 카드 세 장",
+    cardStatus: "카드 {total}장 중 {n}번째: {title}",
     cardLabel: "{n}번 카드 보기",
     scroll: "아래로 스크롤",
   },
@@ -321,7 +327,7 @@ const ko: Content = {
         problem:
           "의료 AI는 점수만 내놓고 이유는 알려주지 않는 경우가 많아서, 모델이 제대로 된 곳을 봤는지 알기 어려워요.",
         work:
-          "5명이 한 팀으로 흉부 X-ray에서 14가지 소견의 점수를 매기고 모델이 어디를 봤는지 보여주는 도구를 만들었고, 저는 팀장을 맡았어요. 서버와 대시보드, 배포를 만들었어요. 히트맵이 모델이 본 정보의 대부분을 놓치게 만드는 버그도 찾아서 고쳤어요.",
+          "5명이 한 팀으로 흉부 X-ray에서 14가지 소견의 점수를 매기고 모델이 어디를 봤는지 보여주는 도구를 만들었고, 저는 팀장을 맡았어요. 대시보드와 더 빠른 백엔드를 만들고, 직접 구성한 서버에 Docker와 롤백이 되는 CI 파이프라인으로 배포까지 맡았어요. 히트맵이 모델이 본 정보의 대부분을 놓치게 만드는 버그도 찾아서 고쳤어요.",
         status:
           "X-ray 한 장은 0.5초 안에 점수가 나와요. 연구용 프로토타입이며 진단용이 아니에요.",
       },
@@ -385,7 +391,7 @@ const ko: Content = {
     },
   },
   about: {
-    label: "03 — 소개",
+    label: "02 — 소개",
     heading: "제품을 만드는 일에서, 그 밑의 시스템을 이해하는 일로.",
     intro:
       "영어를 전공하다가 혼자 코딩을 배웠어요. 그 우회로가 실무 소프트웨어 개발로 이어졌고, 결국 밑바탕을 제대로 배우려고 다시 대학으로 돌아왔어요.",
@@ -398,7 +404,7 @@ const ko: Content = {
       {
         period: "2024년 8월 – 현재",
         role: "서강대학교 컴퓨터공학과",
-        text: "2024년 가을학기 성적우수상(상위 1%). VisionX 캡스톤 팀을 이끌고, freeCodeCamp Seoul을 함께 운영하고 있어요. 2028년 8월 졸업 예정이에요.",
+        text: "2024년 가을학기 성적우수상(상위 1%). VisionX 캡스톤 팀을 이끌고 있어요. 2028년 8월 졸업 예정이에요.",
       },
       {
         period: "2024년 1월 – 8월",
@@ -413,7 +419,7 @@ const ko: Content = {
     ],
   },
   contact: {
-    label: "04 — 연락",
+    label: "03 — 연락",
     heading: "쓸모 있는 걸 같이 만들어요.",
     text: "한국에서 프로덕트 엔지니어링과 응용 AI 인턴십을 찾고 있어요. 사람들이 꼭 써봐야 할 무언가를 만들고 계신가요? 이야기를 듣고 싶어요.",
   },

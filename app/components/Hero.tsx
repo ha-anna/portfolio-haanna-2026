@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Flower from "./Flower";
 import { fill } from "../lib/fill";
 import type { Content } from "../lib/content";
@@ -17,6 +17,99 @@ export default function Hero({ t }: { t: Content["hero"] }) {
 
   const nextCard = () => {
     setActive((current) => (current + 1) % cards.length);
+  };
+
+  const prevCard = () => {
+    setActive((current) => (current - 1 + cards.length) % cards.length);
+  };
+
+  // Swiping. While a finger is down the front card is moved straight on the
+  // element (no React re-render per pointer move), and only the final
+  // decision goes through state. Vertical drags are left to the browser so
+  // the page still scrolls (touch-action: pan-y below).
+  const cardEls = useRef<(HTMLDivElement | null)[]>([]);
+  const keepFocus = useRef(false);
+
+  // After an arrow key the old front card becomes inert, so focus would be lost.
+  // Move it to the new front card so the next arrow key still works.
+  useEffect(() => {
+    if (!keepFocus.current) return;
+    keepFocus.current = false;
+    cardEls.current[active]?.querySelector("button")?.focus({ preventScroll: true });
+  }, [active]);
+  const drag = useRef({ id: -1, x: 0, y: 0, dx: 0, t: 0, active: false, moved: false, raf: 0 });
+
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, t: e.timeStamp, active: false, moved: false, raf: 0 };
+  };
+
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+
+    if (!d.active) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+      d.active = true;
+      d.moved = true;
+      // Capture only now, so a plain tap on the link inside a card still works.
+      e.currentTarget.setPointerCapture(e.pointerId);
+      e.currentTarget.style.userSelect = "none";
+      const el = cardEls.current[active];
+      if (el) el.style.transition = "none";
+    }
+
+    d.dx = dx;
+    if (!d.raf) {
+      d.raf = requestAnimationFrame(() => {
+        d.raf = 0;
+        const el = cardEls.current[active];
+        if (el) el.style.translate = `${d.dx}px 0`;
+      });
+    }
+  };
+
+  const endDrag = (e: React.PointerEvent<HTMLDivElement>, cancelled: boolean) => {
+    const d = drag.current;
+    if (d.id !== e.pointerId) return;
+    if (d.raf) cancelAnimationFrame(d.raf);
+    d.raf = 0;
+    d.id = -1;
+
+    if (!d.active) return;
+    d.active = false;
+    e.currentTarget.style.userSelect = "";
+    // The click that may follow a swipe comes right away; after that, clicks count again.
+    window.setTimeout(() => {
+      drag.current.moved = false;
+    }, 50);
+
+    // Hand the card back to its CSS classes so it animates to wherever it belongs.
+    const el = cardEls.current[active];
+    if (el) {
+      el.style.transition = "";
+      el.style.translate = "";
+    }
+
+    const speed = Math.abs(d.dx) / Math.max(e.timeStamp - d.t, 1);
+    const far = Math.abs(d.dx) > 60 || (Math.abs(d.dx) > 20 && speed > 0.5);
+    if (cancelled || !far) return;
+    if (d.dx < 0) nextCard();
+    else prevCard();
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      keepFocus.current = true;
+      nextCard();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      keepFocus.current = true;
+      prevCard();
+    }
   };
 
   return (
@@ -46,7 +139,20 @@ export default function Hero({ t }: { t: Content["hero"] }) {
 
           {/* Card deck */}
           <div className="flex flex-col items-center justify-center">
-            <div className="relative h-[480px] w-[330px] sm:h-[520px] sm:w-[360px]">
+            <div
+              role="group"
+              aria-roledescription="carousel"
+              aria-label={t.deckLabel}
+              onKeyDown={onKeyDown}
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={(e) => endDrag(e, false)}
+              onPointerCancel={(e) => endDrag(e, true)}
+              className="relative h-[480px] w-[330px] touch-pan-y sm:h-[520px] sm:w-[360px]"
+            >
+              <p className="sr-only" aria-live="polite">
+                {fill(t.cardStatus, { n: active + 1, total: cards.length, title: cards[active].title })}
+              </p>
               {cards.map((card, index) => {
                 const position = (index - active + cards.length) % cards.length;
 
@@ -55,13 +161,17 @@ export default function Hero({ t }: { t: Content["hero"] }) {
                 return (
                   <div
                     key={card.id}
+                    ref={(el) => {
+                      cardEls.current[index] = el;
+                    }}
+                    inert={!isFront}
                     className={`
                       keep-light absolute inset-0 w-full rounded-[2rem]
                       border ${card.theme}
                       overflow-hidden p-7 text-left
                       shadow-2xl
                       will-change-transform
-                      transition-[transform,opacity] duration-700 ease-out motion-reduce:transition-none
+                      transition-[transform,translate,rotate,scale,opacity] duration-700 ease-out motion-reduce:transition-none
                       ${isFront ? "" : "pointer-events-none"}
                       ${position === 0
                         ? "z-30 rotate-[-3deg] scale-100 opacity-100"
@@ -73,7 +183,14 @@ export default function Hero({ t }: { t: Content["hero"] }) {
                   >
                     {/* The whole card shuffles. The link sits above this layer. */}
                     <button
-                      onClick={isFront ? nextCard : undefined}
+                      onClick={() => {
+                        // A swipe ends with a click on some browsers. Ignore that one.
+                        if (drag.current.moved) {
+                          drag.current.moved = false;
+                          return;
+                        }
+                        if (isFront) nextCard();
+                      }}
                       disabled={!isFront}
                       aria-label={t.shuffle}
                       className={`absolute inset-0 ${isFront ? "cursor-pointer" : ""}`}
@@ -140,6 +257,7 @@ export default function Hero({ t }: { t: Content["hero"] }) {
                   key={card.id}
                   onClick={() => setActive(index)}
                   aria-label={fill(t.cardLabel, { n: index + 1 })}
+                  aria-current={index === active}
                   className={`h-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none ${index === active
                       ? "w-8 bg-zinc-900"
                       : "w-1.5 bg-zinc-500 hover:bg-zinc-700"

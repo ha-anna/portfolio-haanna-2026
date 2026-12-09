@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Flower from "./Flower";
 import type { Content } from "../lib/content";
+import { cases } from "../lib/cases";
 
 // Fixed facts about each project. The wording lives in lib/content.ts.
 const projects: {
@@ -71,10 +72,9 @@ export default function Projects({ t }: { t: Content["projects"] }) {
         </div>
 
         {/* Main project area */}
-        <div className="grid min-w-0 items-center gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
-          {/* Project list + details */}
-          <div className="order-2 min-w-0 lg:order-1">
-            <div className="mb-8 border-t border-zinc-200 sm:mb-10">
+        <div className="grid min-w-0 gap-10 lg:grid-cols-2 lg:items-start lg:gap-x-20 lg:gap-y-12">
+          {/* Project list: a column on small screens, a row of four on large ones */}
+            <div className="order-2 min-w-0 border-t border-zinc-200 lg:order-1 lg:col-span-2 lg:grid lg:grid-cols-4 lg:gap-x-6 lg:border-t-0">
               {projects.map((item, index) => {
                 const isActive = active === index;
                 const title = t.items[index].title;
@@ -83,7 +83,7 @@ export default function Projects({ t }: { t: Content["projects"] }) {
                   <button
                     key={item.number}
                     onClick={() => setActive(index)}
-                    className="group flex w-full min-w-0 items-center justify-between border-b border-zinc-200 py-4 text-left sm:py-5"
+                    className={`group flex w-full min-w-0 items-center justify-between border-b border-zinc-200 py-4 text-left sm:py-5 lg:items-start lg:border-b-0 lg:border-t-2 lg:pt-5 ${isActive ? "lg:border-t-zinc-900" : "lg:border-t-zinc-200"}`}
                   >
                     <div className="flex min-w-0 items-center gap-3 sm:gap-5">
                       <span
@@ -94,7 +94,7 @@ export default function Projects({ t }: { t: Content["projects"] }) {
                       </span>
 
                       <span
-                        className={`truncate text-lg tracking-[-0.03em] transition-[color,transform] duration-300 sm:text-xl md:text-2xl ${isActive
+                        className={`truncate text-lg tracking-[-0.03em] lg:whitespace-normal lg:text-xl transition-[color,transform] duration-300 sm:text-xl md:text-2xl ${isActive
                             ? "translate-x-1 font-medium text-zinc-900 sm:translate-x-2"
                             : "text-zinc-500 group-hover:text-zinc-700"
                           }`}
@@ -117,7 +117,7 @@ export default function Projects({ t }: { t: Content["projects"] }) {
             </div>
 
             {/* Details */}
-            <div className="max-w-md">
+            <div className="order-3 min-w-0 max-w-md lg:order-2 lg:max-w-lg">
               <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-500 sm:text-xs">
                 {project.type}
               </p>
@@ -151,7 +151,7 @@ export default function Projects({ t }: { t: Content["projects"] }) {
               </div>
 
               <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium sm:mt-9">
-                {project.caseId && (
+                {project.caseId && cases.some((item) => item.id === project.caseId) && (
                   <a href={`#case-${project.caseId}`} className="py-1 transition-colors hover:underline">
                     {t.caseLink} ↓
                   </a>
@@ -178,10 +178,9 @@ export default function Projects({ t }: { t: Content["projects"] }) {
                 )}
               </div>
             </div>
-          </div>
 
           {/* Visual */}
-          <div className="order-1 min-w-0 lg:order-2">
+          <div className="order-1 min-w-0 lg:order-3">
             <ProjectVisual project={project} t={t.visuals} />
           </div>
         </div>
@@ -199,7 +198,7 @@ function ProjectVisual({
 }) {
   return (
     <div
-      className={`keep-light relative flex min-h-[360px] w-full flex-col sm:aspect-[4/3] min-w-0 overflow-hidden rounded-[2rem] bg-accent p-3 sm:rounded-[2.5rem] sm:p-5 md:p-8`}
+      className={`keep-light relative flex min-h-[360px] w-full flex-col sm:aspect-[4/3] lg:aspect-auto lg:min-h-[480px] min-w-0 overflow-hidden rounded-[2rem] bg-accent p-3 sm:rounded-[2.5rem] sm:p-5 md:p-8`}
     >
       <Flower className="absolute -right-16 -top-16 h-56 w-56 text-white sm:h-72 sm:w-72" />
 
