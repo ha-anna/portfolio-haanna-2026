@@ -274,6 +274,15 @@ export default function Hero({ t }: { t: Content["hero"] }) {
 
           <div className="hidden gap-5 sm:flex">
             <a
+              href={t.cvHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-zinc-900"
+            >
+              CV &#x2197;&#xFE0E;
+            </a>
+
+            <a
               href="https://github.com/ha-anna"
               target="_blank"
               rel="noopener noreferrer"

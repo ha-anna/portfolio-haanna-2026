@@ -34,6 +34,15 @@ export default function Contact({ t }: { t: Content["contact"] }) {
 
           <div className="mt-16 flex gap-6 text-sm text-black/70">
             <a
+              href={t.cvHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-black"
+            >
+              CV&#x2197;&#xFE0E;
+            </a>
+
+            <a
               href="https://github.com/ha-anna"
               target="_blank"
               rel="noopener noreferrer"

@@ -24,6 +24,7 @@ export type Content = {
     switchLang: string;
   };
   hero: {
+    cvHref: string;
     eyebrow: [string, string];
     greeting: string;
     headlineBefore: string;
@@ -80,6 +81,7 @@ export type Content = {
     experience: { period: string; role: string; text: string }[];
   };
   contact: {
+    cvHref: string;
     label: string;
     heading: string;
     text: string;
@@ -108,6 +110,7 @@ const en: Content = {
     switchLang: "ko",
   },
   hero: {
+    cvHref: "/ha-anna-cv.pdf",
     eyebrow: ["Product Engineering", "Applied AI & Computer Vision"],
     greeting: "Hi, I’m Anna.",
     headlineBefore: "I make computers",
@@ -234,7 +237,7 @@ const en: Content = {
       {
         period: "Aug 2024 – Present",
         role: "Computer Science & Engineering, Sogang University",
-        text: "Academic Excellence Award for the top 1% in Fall 2024. Leading the VisionX capstone team. Expected graduation August 2028.",
+        text: "Dean’s List, top 1% in Fall 2024. Leading the VisionX capstone team. Expected graduation August 2028.",
       },
       {
         period: "Jan – Aug 2024",
@@ -249,6 +252,7 @@ const en: Content = {
     ],
   },
   contact: {
+    cvHref: "/ha-anna-cv.pdf",
     label: "03 — Contact",
     heading: "Let’s build something useful.",
     text: "I’m looking for product engineering and applied AI internships in Korea. Building something people should try? I’d love to hear about it.",
@@ -277,6 +281,7 @@ const ko: Content = {
     switchLang: "en",
   },
   hero: {
+    cvHref: "/ha-anna-cv-ko.pdf",
     eyebrow: ["프로덕트 엔지니어링", "응용 AI & 컴퓨터 비전"],
     greeting: "안녕하세요, 안나예요.",
     headlineBefore: "컴퓨터에",
@@ -404,7 +409,7 @@ const ko: Content = {
       {
         period: "2024년 8월 – 현재",
         role: "서강대학교 컴퓨터공학과",
-        text: "2024년 가을학기 성적우수상(상위 1%). VisionX 캡스톤 팀을 이끌고 있어요. 2028년 8월 졸업 예정이에요.",
+        text: "2024년 가을학기 소프트웨어융합대학 상위 1%(Dean’s List). VisionX 캡스톤 팀을 이끌고 있어요. 2028년 8월 졸업 예정이에요.",
       },
       {
         period: "2024년 1월 – 8월",
@@ -419,6 +424,7 @@ const ko: Content = {
     ],
   },
   contact: {
+    cvHref: "/ha-anna-cv-ko.pdf",
     label: "03 — 연락",
     heading: "쓸모 있는 걸 같이 만들어요.",
     text: "한국에서 프로덕트 엔지니어링과 응용 AI 인턴십을 찾고 있어요. 사람들이 꼭 써봐야 할 무언가를 만들고 계신가요? 이야기를 듣고 싶어요.",
