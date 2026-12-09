@@ -95,3 +95,22 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Korean page: system Korean fonts (no download), wrap at word boundaries,
+   and gentler letter-spacing, because Hangul looks cramped when it is tight. */
+html[lang="ko"] body {
+  font-family: var(--font-montserrat), "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+}
+
+html[lang="ko"] [class*="tracking-[-"] {
+  letter-spacing: -0.02em;
+}
+
+html[lang="ko"] [class*="tracking-[0."] {
+  letter-spacing: 0.05em;
+}
+
+html[lang="ko"] :is(h1, h2) {
+  line-height: 1.25;
+}

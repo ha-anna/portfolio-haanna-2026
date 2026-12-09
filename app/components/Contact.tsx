@@ -1,6 +1,7 @@
 import Flower from "./Flower";
+import type { Content } from "../lib/content";
 
-export default function Contact() {
+export default function Contact({ t }: { t: Content["contact"] }) {
   return (
     <section
       id="contact"
@@ -11,17 +12,17 @@ export default function Contact() {
       <div className="relative mx-auto grid max-w-7xl gap-12 md:grid-cols-[1fr_2fr]">
         <div>
           <p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-black/70">
-            04 — Contact
+            {t.label}
           </p>
         </div>
 
         <div>
           <h2 className="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] md:text-6xl">
-            Let’s build something useful.
+            {t.heading}
           </h2>
 
           <p className="mt-6 max-w-lg text-base leading-7 text-black/70 md:text-lg">
-            I’m looking for product engineering and applied AI internships in Korea. Building something people should try? I’d love to hear about it.
+            {t.text}
           </p>
 
           <a

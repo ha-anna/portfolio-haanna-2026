@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { createCurl, type Curl } from "../lib/pageCurl";
+import { fill } from "../lib/fill";
+import type { Content } from "../lib/content";
 
 const TURN_MS = 800;
 
@@ -18,7 +20,7 @@ type Turn = {
   progress: number; // 0 to 1, measured from where this turn started
 };
 
-export default function PdfDeck({ file, title }: { file: string; title: string }) {
+export default function PdfDeck({ file, title, t }: { file: string; title: string; t: Content["cases"]["deck"] }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const baseRef = useRef<HTMLCanvasElement>(null);
   const curlRef = useRef<HTMLCanvasElement>(null);
@@ -333,7 +335,7 @@ export default function PdfDeck({ file, title }: { file: string; title: string }
   return (
     <div
       role="group"
-      aria-label={`${title}, page ${page} of ${total || 1}`}
+      aria-label={fill(t.pageLabel, { title, page, total: total || 1 })}
       tabIndex={0}
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft") void go(-1);
@@ -365,7 +367,7 @@ export default function PdfDeck({ file, title }: { file: string; title: string }
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Open ${link.url.replace(/^https?:\/\//, "")}`}
+                aria-label={fill(t.openLink, { url: link.url.replace(/^https?:\/\//, "") })}
                 draggable={false}
                 // Keep a click on a link from starting a page drag.
                 onPointerDown={(event) => event.stopPropagation()}
@@ -380,7 +382,7 @@ export default function PdfDeck({ file, title }: { file: string; title: string }
             ))}
           {(failed || !pdf) && (
             <p className="absolute inset-0 flex items-center justify-center text-sm text-zinc-500">
-              {failed ? "The preview could not load. Open the PDF below." : "Loading…"}
+              {failed ? t.failed : t.loading}
             </p>
           )}
         </div>
@@ -388,7 +390,7 @@ export default function PdfDeck({ file, title }: { file: string; title: string }
 
       <div className="mt-4 flex items-center justify-between gap-4 text-sm">
         <a href={file} target="_blank" rel="noopener noreferrer" className="font-medium hover:underline">
-          Open PDF &#x2197;&#xFE0E;
+          {t.openPdf} &#x2197;&#xFE0E;
         </a>
 
         <div className="flex items-center gap-3">
@@ -396,7 +398,7 @@ export default function PdfDeck({ file, title }: { file: string; title: string }
             type="button"
             onClick={() => void go(-1)}
             disabled={page <= 1}
-            aria-label="Previous page"
+            aria-label={t.previous}
             className="h-11 w-11 rounded-full border border-foreground disabled:opacity-30"
           >
             ←
@@ -408,7 +410,7 @@ export default function PdfDeck({ file, title }: { file: string; title: string }
             type="button"
             onClick={() => void go(1)}
             disabled={total > 0 && page >= total}
-            aria-label="Next page"
+            aria-label={t.next}
             className="h-11 w-11 rounded-full border border-black bg-black text-accent dark:border-accent dark:bg-accent dark:text-black disabled:opacity-30"
           >
             →

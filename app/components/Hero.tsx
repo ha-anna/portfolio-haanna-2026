@@ -2,44 +2,18 @@
 
 import { useState } from "react";
 import Flower from "./Flower";
+import { fill } from "../lib/fill";
+import type { Content } from "../lib/content";
 
-type Card = {
-  id: number;
-  eyebrow: string;
-  title: string;
-  description: string;
-  theme: string;
-};
-
-const cards: Card[] = [
-  {
-    id: 0,
-    eyebrow: "01 — BEFORE",
-    title: "First, web apps.",
-    description:
-      "At Learn Korean In Korean I worked on the learning site and helped build an AI conversation app.",
-    theme: "border-black/5 bg-accent text-black",
-  },
-  {
-    id: 1,
-    eyebrow: "02 — NOW",
-    title: "X-rays now.",
-    description:
-      "My team is building VisionX. It scores chest X-rays and highlights the areas behind each score.",
-    theme: "border-black bg-black text-accent dark:border-white/20",
-  },
-  {
-    id: 2,
-    eyebrow: "03 — FOR FUN",
-    title: "I like stickers.",
-    description:
-      "I use NFC stickers with my websites. Tap one and the page pops up on your phone.",
-    theme: "border-zinc-200 bg-white text-black",
-  },
+const themes = [
+  "border-black/5 bg-accent text-black",
+  "border-black bg-black text-accent dark:border-white/20",
+  "border-zinc-200 bg-white text-black",
 ];
 
-export default function Hero() {
+export default function Hero({ t }: { t: Content["hero"] }) {
   const [active, setActive] = useState(0);
+  const cards = t.cards.map((card, id) => ({ ...card, id, theme: themes[id] }));
 
   const nextCard = () => {
     setActive((current) => (current + 1) % cards.length);
@@ -53,23 +27,20 @@ export default function Hero() {
           {/* Left */}
           <div>
             <p className="mb-7 text-xs font-medium uppercase tracking-[0.2em] text-zinc-500">
-              <span className="block sm:inline">Software Engineer</span>
+              <span className="block sm:inline">{t.eyebrow[0]}</span>
               <span className="hidden sm:inline"> · </span>
 
-              <span className="block sm:inline">AI Products &amp; Computer Vision</span>
-              <span className="hidden sm:inline"> · </span>
-
-              <span className="block sm:inline">Seoul</span>
+              <span className="block sm:inline">{t.eyebrow[1]}</span>
             </p>
 
             <h1 className="max-w-3xl text-[2.75rem] font-extrabold leading-[1.14] tracking-[-0.05em] sm:text-6xl lg:text-[3.1rem] xl:text-[4.25rem]">
-              <span className="block">Hi, I’m Anna.</span>
-              I make computers{" "}
-              <span className="whitespace-nowrap bg-accent px-2 text-black">look at things.</span>
+              <span className="block">{t.greeting}</span>
+              {t.headlineBefore}{" "}
+              <span className="whitespace-nowrap bg-accent px-2 text-black">{t.headlineHighlight}</span>
             </h1>
 
             <p className="mt-10 max-w-md text-base leading-7 text-zinc-500 md:text-lg">
-              I study computer science at Sogang. Before that I was a software engineer at a language-learning startup. These days I’m busy with chest X-rays.
+              {t.intro}
             </p>
           </div>
 
@@ -82,10 +53,8 @@ export default function Hero() {
                 const isFront = position === 0;
 
                 return (
-                  <button
+                  <div
                     key={card.id}
-                    onClick={isFront ? nextCard : undefined}
-                    disabled={!isFront}
                     className={`
                       keep-light absolute inset-0 w-full rounded-[2rem]
                       border ${card.theme}
@@ -93,7 +62,7 @@ export default function Hero() {
                       shadow-2xl
                       will-change-transform
                       transition-[transform,opacity] duration-700 ease-out motion-reduce:transition-none
-                      ${isFront ? "cursor-pointer" : "pointer-events-none"}
+                      ${isFront ? "" : "pointer-events-none"}
                       ${position === 0
                         ? "z-30 rotate-[-3deg] scale-100 opacity-100"
                         : position === 1
@@ -102,16 +71,23 @@ export default function Hero() {
                       }
                     `}
                   >
-                    <Flower className={`absolute -right-14 -top-14 h-48 w-48 ${card.id === 0 ? "text-white" : "text-accent"}`} />
+                    {/* The whole card shuffles. The link sits above this layer. */}
+                    <button
+                      onClick={isFront ? nextCard : undefined}
+                      disabled={!isFront}
+                      aria-label={t.shuffle}
+                      className={`absolute inset-0 ${isFront ? "cursor-pointer" : ""}`}
+                    />
+
+                    <Flower className={`pointer-events-none absolute -right-14 -top-14 h-48 w-48 ${card.id === 0 ? "text-white" : "text-accent"}`} />
 
                     {/* Content */}
-                    <div className="relative flex h-full flex-col justify-between">
+                    <div className="pointer-events-none relative flex h-full flex-col justify-between">
                       {/* Top */}
                       <div className="flex items-start justify-between">
                         <span className="text-[10px] font-medium uppercase tracking-[0.2em] opacity-70">
                           {card.eyebrow}
                         </span>
-
                       </div>
 
                       {/* Middle */}
@@ -123,6 +99,20 @@ export default function Hero() {
                         <p className="mt-6 max-w-[270px] text-sm leading-6 opacity-70">
                           {card.description}
                         </p>
+
+                        {card.link && (
+                          <a
+                            href={card.link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            tabIndex={isFront ? 0 : -1}
+                            className="pointer-events-auto mt-4 inline-block py-1 text-sm font-medium"
+                          >
+                            <span className="underline decoration-accent decoration-4 underline-offset-4">
+                              {card.link.label} &#x2197;&#xFE0E;
+                            </span>
+                          </a>
+                        )}
                       </div>
 
                       {/* Bottom */}
@@ -133,12 +123,12 @@ export default function Hero() {
 
                         {isFront && (
                           <span className="text-xs opacity-70">
-                            click to shuffle &#x2197;&#xFE0E;
+                            {t.shuffle} &#x2197;&#xFE0E;
                           </span>
                         )}
                       </div>
                     </div>
-                  </button>
+                  </div>
                 );
               })}
             </div>
@@ -149,7 +139,7 @@ export default function Hero() {
                 <button
                   key={card.id}
                   onClick={() => setActive(index)}
-                  aria-label={`Show card ${index + 1}`}
+                  aria-label={fill(t.cardLabel, { n: index + 1 })}
                   className={`h-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none ${index === active
                       ? "w-8 bg-zinc-900"
                       : "w-1.5 bg-zinc-500 hover:bg-zinc-700"
@@ -162,7 +152,7 @@ export default function Hero() {
 
         {/* Bottom */}
         <div className="flex items-end justify-between border-t border-zinc-200/80 pt-4 text-xs text-zinc-500">
-          <span>Scroll to explore ↓</span>
+          <span>{t.scroll} ↓</span>
 
           <div className="hidden gap-5 sm:flex">
             <a

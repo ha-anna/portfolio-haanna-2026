@@ -2,99 +2,66 @@
 
 import { useState } from "react";
 import Flower from "./Flower";
+import type { Content } from "../lib/content";
 
-type Project = {
+// Fixed facts about each project. The wording lives in lib/content.ts.
+const projects: {
   number: string;
-  type: string;
-  title: string;
-  problem: string;
-  work: string;
-  status: string;
   tech: string[];
   github?: string;
+  demo?: string;
+  caseId?: string;
   visual: "knowledge" | "ascii" | "asl" | "cxr";
-};
-
-const projects: Project[] = [
+}[] = [
   {
     number: "01",
-    type: "CAPSTONE · COMPUTER VISION",
-    title: "VisionX CXR-CAD",
-    problem:
-      "A chest X-ray can show several findings at once, and a score alone doesn’t tell you why a model flagged one.",
-    work:
-      "I led our team of five and built the dashboard and the server behind it. Our models score 14 findings and highlight what influenced each one. I fixed heatmaps that were ignoring most of what the model used.",
-    status:
-      "A typical image gets its scores in under half a second. It’s a student prototype, not for medical use.",
     tech: ["Python", "PyTorch", "FastAPI", "Streamlit", "Docker"],
+    github: "https://github.com/ha-anna/VisionX_CXR-CAD",
+    caseId: "visionx",
     visual: "cxr",
   },
   {
     number: "02",
-    type: "BACKEND · DOCUMENT RETRIEVAL",
-    title: "Knowledge Agent",
-    problem:
-      "A language model knows nothing about your own documents, and it may make something up when you ask.",
-    work:
-      "I’m building a backend where you upload PDFs and ask about them. It finds the relevant passages, ranks them again and tells a model on my own machine to answer only from those.",
-    status:
-      "Upload, search and chat work. Source citations and better retrieval come next.",
     tech: ["Python", "FastAPI", "ChromaDB", "Ollama", "Docker"],
     github: "https://github.com/ha-anna/knowledge-agent",
     visual: "knowledge",
   },
   {
     number: "03",
-    type: "C++ · REAL-TIME IMAGE PROCESSING",
-    title: "ASCII Art Camera",
-    problem:
-      "A webcam sends far more pixels than a screen of text can show, and each frame has to be converted before the next one arrives.",
-    work:
-      "I cut every frame into small blocks and read only the center pixel of each, which is much faster than averaging them. Its brightness picks the character.",
-    status:
-      "It runs live, with color themes and a Matrix-style rain that reacts to the camera. You can save a frame as a text file.",
     tech: ["C++", "openFrameworks", "Image Processing"],
     github: "https://github.com/ha-anna/ASCII_art_app",
+    demo: "https://asciiartapp-web.vercel.app/",
     visual: "ascii",
   },
   {
     number: "04",
-    type: "DEEP LEARNING · UNIVERSITY PROJECT",
-    title: "ASL Gesture Recognition",
-    problem:
-      "Sign language is central to communication for many Deaf people. We wanted to see what computer vision could do to bridge that gap.",
-    work:
-      "As a team of three, we trained a neural network on six letters (A, B, C, I, L and V) and connected it to a webcam.",
-    status:
-      "It got about 81% of validation images right. Live video was much harder, so I later started experimenting with hand tracking.",
     tech: ["Python", "TensorFlow", "OpenCV", "CNN"],
     github: "https://github.com/ha-anna/asl-alphabet-recognition",
     visual: "asl",
   },
 ];
 
-
-export default function Projects() {
+export default function Projects({ t }: { t: Content["projects"] }) {
   const [active, setActive] = useState(0);
-  const project = projects[active];
+  const project = { ...projects[active], ...t.items[active] };
 
   return (
     <section
       id="projects"
-      className="relative overflow-hidden px-5 py-24 sm:px-6 md:px-10 md:py-48"
+      className="relative overflow-hidden px-5 py-24 sm:px-6 md:px-10 md:py-32"
     >
       <div className="mx-auto max-w-7xl">
         {/* Heading */}
         <div className="mb-14 flex items-end justify-between sm:mb-20">
           <div>
             <p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-zinc-500">
-              01 — Selected work
+              {t.label}
             </p>
 
             <h2 className="text-4xl font-extrabold tracking-[-0.05em] sm:text-5xl md:text-6xl">
-              Software, vision,
+              {t.headingTop}
               <br />
-              <span className="text-zinc-500">and what’s underneath.</span>
+              <span className="text-zinc-500">{t.headingBottom}</span>
             </h2>
           </div>
 
@@ -110,10 +77,11 @@ export default function Projects() {
             <div className="mb-8 border-t border-zinc-200 sm:mb-10">
               {projects.map((item, index) => {
                 const isActive = active === index;
+                const title = t.items[index].title;
 
                 return (
                   <button
-                    key={item.title}
+                    key={item.number}
                     onClick={() => setActive(index)}
                     className="group flex w-full min-w-0 items-center justify-between border-b border-zinc-200 py-4 text-left sm:py-5"
                   >
@@ -131,7 +99,7 @@ export default function Projects() {
                             : "text-zinc-500 group-hover:text-zinc-700"
                           }`}
                       >
-                        {item.title}
+                        {title}
                       </span>
                     </div>
 
@@ -160,9 +128,9 @@ export default function Projects() {
 
               <dl className="space-y-4">
                 {[
-                  ["The problem", project.problem],
-                  ["What I did", project.work],
-                  ["Where it stands", project.status],
+                  [t.problem, project.problem],
+                  [t.work, project.work],
+                  [t.status, project.status],
                 ].map(([label, text]) => (
                   <div key={label}>
                     <dt className="text-sm font-extrabold">{label}</dt>
@@ -182,22 +150,39 @@ export default function Projects() {
                 ))}
               </div>
 
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-7 inline-block text-sm font-medium transition-colors hover:underline sm:mt-9"
-                >
-                  View repository &#x2197;&#xFE0E;
-                </a>
-              )}
+              <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium sm:mt-9">
+                {project.caseId && (
+                  <a href={`#case-${project.caseId}`} className="py-1 transition-colors hover:underline">
+                    {t.caseLink} ↓
+                  </a>
+                )}
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-1 transition-colors hover:underline"
+                  >
+                    {t.demoLink} &#x2197;&#xFE0E;
+                  </a>
+                )}
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-1 transition-colors hover:underline"
+                  >
+                    {t.repoLink} &#x2197;&#xFE0E;
+                  </a>
+                )}
+              </div>
             </div>
           </div>
 
           {/* Visual */}
           <div className="order-1 min-w-0 lg:order-2">
-            <ProjectVisual project={project} />
+            <ProjectVisual project={project} t={t.visuals} />
           </div>
         </div>
       </div>
@@ -207,8 +192,10 @@ export default function Projects() {
 
 function ProjectVisual({
   project,
+  t,
 }: {
-  project: Project;
+  project: (typeof projects)[number];
+  t: Content["projects"]["visuals"];
 }) {
   return (
     <div
@@ -223,10 +210,10 @@ function ProjectVisual({
             Number(project.number) % 2 ? "-rotate-2" : "rotate-2"
           }`}
         >
-          {project.visual === "cxr" && <CxrVisual />}
+          {project.visual === "cxr" && <CxrVisual t={t.cxr} />}
           {project.visual === "knowledge" && <KnowledgeVisual />}
-          {project.visual === "ascii" && <AsciiVisual />}
-          {project.visual === "asl" && <AslVisual />}
+          {project.visual === "ascii" && <AsciiVisual label={t.asciiLabel} />}
+          {project.visual === "asl" && <AslVisual label={t.aslLabel} pill={t.aslPill} />}
         </div>
       </div>
 
@@ -320,9 +307,9 @@ const asciiArt = `
 
 // Put the video in public/ and set this to "/ascii-camera.mp4".
 // While it is empty, the ASCII drawing is shown instead.
-const asciiVideo: string = "";
+const asciiVideo: string = "/ascii-art.mp4";
 
-function AsciiVisual() {
+function AsciiVisual({ label }: { label: string }) {
   if (asciiVideo) {
     return (
       <video
@@ -332,7 +319,7 @@ function AsciiVisual() {
         loop
         playsInline
         controls
-        aria-label="ASCII Art Camera demo"
+        aria-label={label}
         className="h-full w-full object-contain"
       />
     );
@@ -383,12 +370,12 @@ const aslDots = "16,3,0.35,0.73 17,3,0.42,0.9 18,3,0.38,0.8 19,3,0.18,0.45 15,4,
   .split(" ")
   .map((dot) => dot.split(",").map(Number));
 
-function AslVisual() {
+function AslVisual({ label, pill }: { label: string; pill: string }) {
   return (
     <div className="group relative flex h-full w-full items-center justify-center">
       <svg
         role="img"
-        aria-label="Dot illustration of a hand signing the letter L in ASL"
+        aria-label={label}
         viewBox="0 0 30 36"
         className="mb-9 h-[74%] translate-x-1 fill-accent transition-transform duration-1000 ease-out group-hover:scale-[1.06]"
       >
@@ -398,23 +385,45 @@ function AslVisual() {
       </svg>
 
       <div className="absolute bottom-4 left-4 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1.5 text-[8px] uppercase tracking-[0.12em] text-accent sm:bottom-5 sm:left-5 sm:px-3 sm:text-[9px] sm:tracking-[0.15em]">
-        hand sign → letter L
+        {pill}
       </div>
     </div>
   );
 }
 
-function CxrVisual() {
+function CxrVisual({ t }: { t: Content["projects"]["visuals"]["cxr"] }) {
   return (
-    <div className="p-5 sm:p-8">
-      <p className="text-xs uppercase tracking-[0.18em] text-accent">VisionX CXR-CAD</p>
-      <h4 className="mt-5 text-2xl font-medium tracking-tight sm:text-4xl">Learning from<br />medical images.</h4>
-      <div className="mt-6 space-y-3 border-t border-white/15 pt-5 text-xs text-zinc-300 sm:text-sm">
-        <p>01 — Chest X-ray data</p>
-        <p>02 — Multi-label classification</p>
-        <p>03 — Evaluation &amp; explainability</p>
+    <div className="flex h-full w-full">
+      {/* The real heatmap view from the dashboard. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/visionx-heatmap.jpg"
+        alt={t.alt}
+        width={600}
+        height={644}
+        loading="lazy"
+        className="h-full w-[46%] shrink-0 object-cover object-top"
+      />
+      <div className="flex min-w-0 flex-1 flex-col justify-between p-4 sm:p-6">
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.18em] text-accent sm:text-xs">{t.label}</p>
+          <h4 className="mt-3 text-xl font-medium leading-tight tracking-tight sm:mt-4 sm:text-3xl">
+            {t.headline[0]}<br />{t.headline[1]}
+          </h4>
+        </div>
+        <p className="text-[10px] leading-4 text-zinc-400 sm:text-xs sm:leading-5">
+          {t.captionBefore}
+          <a
+            href="https://commons.wikimedia.org/wiki/File:Effusion.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline"
+          >
+            {t.captionLink}
+          </a>
+          {t.captionAfter}
+        </p>
       </div>
-      <p className="mt-6 text-[10px] uppercase tracking-widest text-zinc-400">Academic capstone · Research prototype</p>
     </div>
   );
 }

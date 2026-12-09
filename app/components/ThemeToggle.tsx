@@ -14,7 +14,7 @@ const saved = () => {
   }
 };
 
-export default function ThemeToggle({ className = "" }: { className?: string }) {
+export default function ThemeToggle({ label, className = "" }: { label: string; className?: string }) {
   // Follow the system setting until the visitor picks a theme.
   useEffect(() => {
     const system = window.matchMedia("(prefers-color-scheme: dark)");
@@ -35,7 +35,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
     <button
       type="button"
       onClick={toggle}
-      aria-label="Switch between light and dark theme"
+      aria-label={label}
       className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 ${className}`}
     >
       {/* A half-filled circle that turns over with the theme. */}
