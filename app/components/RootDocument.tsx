@@ -4,6 +4,7 @@ import "../globals.css";
 import type { Lang } from "../lib/content";
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import JsonLd from "./JsonLd";
 
 // Runs before the page is drawn, so there is no flash of the wrong theme.
 const themeScript = `
@@ -26,6 +27,7 @@ export default function RootDocument({
     <html lang={lang} className={montserrat.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <JsonLd lang={lang} />
       </head>
       <body>{children}</body>
 
