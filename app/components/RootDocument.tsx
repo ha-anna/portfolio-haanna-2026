@@ -2,6 +2,8 @@ import Script from "next/script";
 import { montserrat } from "../fonts";
 import "../globals.css";
 import type { Lang } from "../lib/content";
+import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 // Runs before the page is drawn, so there is no flash of the wrong theme.
 const themeScript = `
@@ -41,6 +43,8 @@ export default function RootDocument({
           gtag('config', 'G-E6T1ZXKRY0');
         `}
       </Script>
+      <SpeedInsights />
+      <Analytics/>
     </html>
   );
 }
