@@ -4,6 +4,7 @@ import { useState } from "react";
 import Flower from "./Flower";
 import type { Content } from "../lib/content";
 import { cases } from "../lib/cases";
+import Image from "next/image";
 
 // Fixed facts about each project. The wording lives in lib/content.ts.
 const projects: {
@@ -306,21 +307,20 @@ const asciiArt = `
 
 // Put the video in public/ and set this to "/ascii-camera.mp4".
 // While it is empty, the ASCII drawing is shown instead.
-const asciiVideo: string = "/ascii-art.mp4";
+const asciiGif: string = "/ascii-art.gif";
 
 function AsciiVisual({ label }: { label: string }) {
-  if (asciiVideo) {
+  if (asciiGif) {
     return (
-      <video
-        src={asciiVideo}
-        autoPlay
-        muted
-        loop
-        playsInline
-        controls
-        aria-label={label}
-        className="h-full w-full object-contain"
-      />
+      <div className="relative w-full max-w-[700px] h-full">
+        <Image
+          src={asciiGif}
+          alt={label}
+          fill={true}
+          sizes="(max-width: 640px) 100vw, 640px"
+          className="object-contain"
+        />
+      </div>
     );
   }
 
